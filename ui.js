@@ -14,14 +14,23 @@ async function share(f){const url=linkOf(f),e0=f.ev[0],text=`${f.n} (${f.c}): ${
   try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiado! É só colar no WhatsApp ou no Instagram.')}catch(e){prompt('Copie o link:',url)}}
 function flash(t){const b=$('#shareok');if(b){b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,3000)}}
 const dopt=Object.entries(D).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-const uopt=[...S].sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
+const SN=Object.fromEntries(S.map(s=>[s.id,s.n])),cmp=(a,b)=>a.localeCompare(b,'pt-BR');
+const opt=(v,t,l,n)=>`<option value="${esc(v)}" data-l="${esc(l)}">${esc(t)} (${n})</option>`;
+const uopt=[...new Set(F.map(f=>f.u))].sort((a,b)=>cmp(SN[a]||a,SN[b]||b)).map(u=>{const fs=F.filter(f=>f.u==u);let o='';
+  const gs=fs.filter(f=>f.gsp).length,gb=fs.filter(f=>f.gbh).length;
+  if(gs)o+=opt('gsp','Grande São Paulo','Grande São Paulo',gs);if(gb)o+=opt('gbh','Grande BH','Grande BH',gb);
+  const cs={};fs.filter(f=>!f.gsp&&!f.gbh).forEach(f=>cs[f.c]=(cs[f.c]||0)+1);
+  o+=Object.keys(cs).sort(cmp).map(c=>opt('c:'+c,c,c,cs[c])).join('');
+  const multi=(gs?1:0)+(gb?1:0)+Object.keys(cs).length>1;
+  return `<optgroup label="${esc(SN[u]||u)}">${multi?opt(u,u=='df'?'Todo o DF':'Todo o estado',SN[u]||u,fs.length):''}${o}</optgroup>`}).join('');
+const rl=()=>{const o=$('#fu').selectedOptions[0];return o?(o.dataset.l||o.textContent):''};
 $('#fd').insertAdjacentHTML('beforeend',dopt);$('#fu').insertAdjacentHTML('beforeend',uopt);
 
 
 const AG={gsp:[['agendadoforrosp'],['agendadeforro']],sp:[['agendadoforrosp'],['agendadeforro']],gbh:[['forropesadobh']],mg:[['forropesadobh']],rj:[['agendaforronorio']],ba:[['forrodesalvador']],df:[['lelele_godoy'],['esseforroenosso.com.br','https://esseforroenosso.com.br/agenda.html']],pr:[['forro_fiucuritiba']],es:[['forrovilavelhaoficial']],'c:Itacaré':[['forroemitacare']]};
 function renderAgenda(){const r=$('#fu').value;let k=r;
   if(r.startsWith('c:')){const f=F.find(x=>x.c==r.slice(2));k=AG[r]?r:(f?(f.gsp?'gsp':f.gbh?'gbh':f.u):'')}
-  const L1=AG[k];const lbl=$('#fu').selectedOptions[0]?.textContent||'';
+  const L1=AG[k];const lbl=rl();
   $('#agenda').innerHTML=L1?`Quer a programação completa da semana em ${esc(lbl)}? Siga ${L1.map(([h,url])=>`<a href="${esc(url||'https://www.instagram.com/'+h+'/')}" target="_blank" rel="noopener">${url?esc(h):'@'+esc(h)}</a>`).join(' e ')}, ${L1.length>1?'as agendas':'a agenda'} de forró da cidade.`:''}
 
 /* mapa */
@@ -50,7 +59,7 @@ function links(f){const uf=f.u.toUpperCase(),q=`${f.n} ${f.b} ${f.c}`;
   const mq=[f.n,f.ad,f.b,f.c+' - '+uf].filter(Boolean).join(', ');
   return `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${enc(mq)}" target="_blank" rel="noopener">Como chegar</a>${f.ig?`<a class="ig" href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:`<a class="ig" href="https://www.google.com/search?q=${enc(q+' instagram')}" target="_blank" rel="noopener">Procurar Instagram</a>`}${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">Fonte: ${esc(f.sn)}</a>`:''}<button type="button" class="shr" data-share="${f.id}">Compartilhar este forró</button></div><p id="shareok" class="note" hidden></p>`}
 function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom')?'neste':'nesta',L1=F.filter(f=>inRegion(f)&&f.ev.some(e=>e.d==td));
-  const lbl=$('#fu').selectedOptions[0]?.textContent||'',onde=$('#fu').value?'em '+esc(lbl):'no Brasil';
+  const lbl=rl(),onde=$('#fu').value?'em '+esc(lbl):'no Brasil';
   $('#hoje').innerHTML=`<div class="hj-top"><h2>Tem forró hoje?</h2><span>${L1.length?`Sim! ${L1.length} forró${L1.length>1?'s':''} ${onde} ${nst} ${D[td].toLowerCase()}`:`Nenhum forró no mapa ${onde} ${nst} ${D[td].toLowerCase()}. Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Conta pra gente!</a>`}</span>${L1.length?'<button id="hjall">Ver todos no mapa</button>':''}</div>
   <div class="hj-row">${L1.sort((a,b)=>a.age-b.age).map(f=>{const e=f.ev.find(x=>x.d==td),[k]=fr(f.age);return `<button class="hj" data-id="${f.id}"><span class="dot ${k}"></span><b>${esc(f.n)}</b><small>${esc(f.b||f.c)}</small><small>${esc(e.h)}${e.a?' · tem aula':''}${e.g?' · grátis':''}</small></button>`}).join('')}</div>`}
 function render(){
@@ -86,7 +95,7 @@ $('#near').addEventListener('click',()=>{const b=$('#near');
     if(!best){b.textContent='📍 Perto de mim';return}
     const s=$('#fu'),opts=[...s.options].map(o=>o.value);
     s.value=best.gsp?'gsp':best.gbh?'gbh':opts.includes('c:'+best.c)?'c:'+best.c:best.u;
-    sel=null;regionView();render();b.textContent='📍 '+(s.selectedOptions[0]?.textContent||'Perto de mim');
+    sel=null;regionView();render();b.textContent='📍 '+(rl()||'Perto de mim');
   },()=>{b.textContent='📍 Não deu para achar você';setTimeout(()=>b.textContent='📍 Perto de mim',3000)},{timeout:8000,maximumAge:600000});
 });
 $('#total').textContent=`${F.length} forrós em ${new Set(F.map(f=>f.c)).size} cidades`;
