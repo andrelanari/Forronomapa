@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forró no Mapa · Todo forró do Brasil num só lugar</title>
+<meta name="description" content="Onde tem forró hoje? O mapa dos forrós do Brasil: dia, horário, endereço e o Instagram de cada casa, em mais de 40 cidades, de São Paulo a Manaus.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forronomapa.com.br/">
+<meta property="og:title" content="Forró no Mapa · Todo forró do Brasil num só lugar">
+<meta property="og:description" content="Onde tem forró hoje? Dia, horário, endereço e Instagram de cada forró, em mais de 40 cidades do Brasil.">
+<meta property="og:image" content="https://forronomapa.com.br/og.png">
+<meta name="theme-color" content="#f6eedb">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://forronomapa.com.br/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+/* VOICE: festivo, caloroso, mas é um produto de verdade, limpo e funcional
+   IDEA: o cartaz de forró de festa junina, com a faixa de bandeirinhas, virando app
+   PICTURE: o próprio mapa do Brasil, estados em relevo leve, pinos coloridos pelo frescor
+   COLOUR and TYPE: paleta do logo: creme, mostarda, terracota, marrom couro e verde; Fredoka + Inter
+   LAYOUT: faixa vermelha curta, mapa + ficha, depois comunidade, bot, sugestões */
+:root{color-scheme:light dark;--bg:light-dark(#fdf9f1,#17110c);--ink:light-dark(#3b1f0e,#f4e9d6);--mut:light-dark(#7a5f4a,#b8a48d);--red:light-dark(#c8582e,#e07446);--yel:#d9a23b;--brown:#4a2511;--cream:#f6eedb;--leaf:#3e7b5a;--ok:#3e8a52;--mid:#d98e04;--old:#8a8580;--line:light-dark(#ecdfc8,#33271d);--card:light-dark(#ffffff,#211912);--soft:light-dark(#f6eedb,#1f1812);--land:light-dark(#f1deb0,#3a2c1a);--landh:light-dark(#e3b55a,#7a5a1e);--sea:light-dark(#e6efe9,#13201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:32px}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,.pin:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.b-red{background:var(--red);border-color:var(--red);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}.mid{color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}.old{color:var(--old);background:color-mix(in srgb,var(--old) 16%,transparent)}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--cream);color:var(--brown);position:relative;padding-bottom:78px;padding-top:clamp(16px,3vw,36px)}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hd img{display:block;height:clamp(170px,26vw,280px);width:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header .big{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(26px,4vw,44px);line-height:1.08;margin:0;text-wrap:balance}
+header .big em{font-style:normal;color:#c8582e}
+header p{max-width:60ch;margin:12px 0 0;font-size:17px}
+header .note{color:#7a5f4a;margin-top:12px}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.hd img{height:200px}}
+.flags{position:absolute;left:0;bottom:0;width:100%;height:34px}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="hd">
+   <img src="logo.webp" width="400" height="520" alt="Forró no Mapa: mapa do Brasil com uma sanfona e um pino de localização usando chapéu de couro no Nordeste">
+   <div>
+    <h1 class="sr">Forró no Mapa</h1>
+    <p class="big">Todo forró do Brasil <em>num só lugar.</em></p>
+    <p>Pra você nunca mais perguntar "onde tem forró hoje?", nem em casa, nem viajando. Dia, horário, endereço e o Instagram de cada forró, de Pinheiros a Caruaru.</p>
+    <p class="stat" id="total"></p>
+   </div>
+  </div>
+ </div>
+ <svg class="flags" aria-hidden="true" preserveAspectRatio="none">
+  <defs><pattern id="bf" width="84" height="34" patternUnits="userSpaceOnUse">
+   <path d="M0 2 Q42 10 84 2" fill="none" stroke="#4a2511" stroke-opacity=".6" stroke-width="1.5"/>
+   <path d="M4 4 L24 4 L14 26Z" fill="#d9a23b"/><path d="M32 6 L52 6 L42 30Z" fill="#c8582e"/><path d="M60 4 L80 4 L70 26Z" fill="#3e7b5a"/>
+  </pattern></defs>
+  <rect width="100%" height="34" fill="url(#bf)"/>
+ </svg>
+</header>
+<style>
+#hoje{margin-bottom:26px}.hj-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}.hj-top h2{color:var(--red)}.hj-top span{color:var(--mut);flex:1 1 260px}.hj-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.hj{flex:none;width:210px;scroll-snap-align:start;text-align:left;display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:400}.hj b{font-weight:700;line-height:1.25}.hj small{color:var(--mut);font-size:13px}.hj .dot{width:10px;height:10px;border-radius:50%;background:currentColor}.hj .dot.ok{background:var(--ok)}.hj .dot.mid{background:var(--mid)}.hj .dot.old{background:var(--old)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
+.filters label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.filters .ck{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--red)}
+.filters select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--sea);border-radius:18px;border:1.5px solid var(--line);overflow:hidden;position:relative}
+
+.uf{fill:var(--land);stroke:var(--bg);cursor:pointer;transition:fill .2s}
+.uf:hover{fill:color-mix(in srgb,var(--landh) 50%,var(--land))}.uf.on{fill:var(--landh)}
+.pin{cursor:pointer}.pin circle{stroke:#fff}
+.pin.sel circle.o{stroke:var(--ink)}
+.zb{position:absolute;top:10px;right:10px;display:grid;gap:6px}.zb button{width:44px;padding:0;font-size:22px;line-height:1}
+
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.links a{flex:1 1 140px;display:inline-flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;text-align:center}.links a.ig{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{margin:12px 0;display:grid;gap:6px}.prog div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:15px}.prog b{white-space:nowrap}.mini{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin:3px 4px 0 0;background:color-mix(in srgb,var(--yel) 30%,transparent)}.mini.g{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.ex{color:var(--red);font-size:12px;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1.5px solid var(--line);background:var(--card)}
+.side{display:grid;gap:14px;align-content:start}
+.detail{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.detail h3{font-size:26px;margin:8px 0 4px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{flex:1 1 180px}
+.b-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.rep{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}.rep.on{display:flex}
+.flag{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--yel) 22%,transparent);font-size:14px}
+.list{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px}
+.it{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;font-weight:400}
+.it b{display:block;font-weight:700}.it .tag,.it .ex{flex:none}.it small{color:var(--mut)}
+.it.sel{border-color:var(--red)}
+</style>
+<style>
+.map{align-self:start}
+#map{height:min(68vh,580px);width:100%;background:var(--sea);z-index:0}
+.leaflet-container{font:14px/1.4 Inter,system-ui,sans-serif}
+.leaflet-tooltip{font-weight:600}
+.fix{margin-top:14px}.fix a,.hj-top a,.detail a{color:var(--red);font-weight:600}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;margin-top:14px}
+.org .cta{background:#fff;color:var(--red)}
+.stat{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;color:var(--leaf);margin-top:14px}
+</style>
+<main class="band">
+ <div class="wrap">
+  <section id="hoje" aria-live="polite"></section>
+  <div class="filters">
+   <label>Onde<select id="fu"><option value="" selected>Brasil inteiro</option><option value="gsp">Grande São Paulo</option><option value="gbh">Grande BH</option><option value="c:Campo Grande">Campo Grande</option><option value="c:Cuiabá">Cuiabá</option><option value="c:Campinas">Campinas</option><option value="c:Rio de Janeiro">Rio de Janeiro</option><option value="c:Niterói">Niterói</option><option value="c:Fortaleza">Fortaleza</option><option value="c:Jijoca de Jericoacoara">Jericoacoara</option><option value="c:Salvador">Salvador</option><option value="c:Recife">Recife</option><option value="c:Brasília">Brasília</option><option value="c:Porto Alegre">Porto Alegre</option><option value="c:Manaus">Manaus</option><option value="c:Belém">Belém</option><option value="c:Teresina">Teresina</option><option value="c:Goiânia">Goiânia</option><option value="c:Aracaju">Aracaju</option><option value="c:Maceió">Maceió</option><option value="c:Natal">Natal</option><option value="c:João Pessoa">João Pessoa</option><option value="c:Campina Grande">Campina Grande</option><option value="c:Curitiba">Curitiba</option><option value="c:Florianópolis">Florianópolis</option><option value="c:Arraial d'Ajuda">Arraial d'Ajuda</option><option value="c:Itacaré">Itacaré</option><option value="c:Vitória">Vitória</option></select></label>
+   <button id="near" type="button" style="align-self:end;border:2px solid #c8582e;background:#fff7e6;color:#c8582e;border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap">📍 Perto de mim</button>
+   <label>Dia<select id="fd"><option value="">Qualquer dia</option></select></label>
+   <button type="button" id="today">Hoje</button>
+   <label class="ck"><input type="checkbox" id="fa"> Com aula</label>
+   <label class="ck"><input type="checkbox" id="fg"> Grátis</label>
+   <span class="note" id="count"></span>
+  </div>
+  <div class="grid">
+   <div class="map">
+    <div id="map" role="region" aria-label="Mapa dos forrós"></div>
+    <div class="legend"><span class="tag ok">Fonte de até 30 dias</span><span class="tag mid">31 a 90 dias</span><span class="tag old">Mais de 90 dias</span><span class="note">Posições aproximadas em alguns casos: confira o endereço antes de sair</span></div>
+   </div>
+   <div class="side">
+    <div class="detail" id="detail"></div>
+    <div class="list" id="list"></div>
+   </div>
+  </div>
+ </div>
+</main>
+<style>
+.comm{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;margin-top:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ask{display:grid;gap:12px}
+.ac{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.ac .acts{margin-top:10px}
+.post{margin-top:10px;padding:12px;border-radius:10px;background:var(--soft);font-size:14px;white-space:pre-line}
+.rank{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.rank ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rank li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px}
+.rank li.me{background:color-mix(in srgb,var(--yel) 25%,transparent);font-weight:700}
+.rank .pts{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank small{color:var(--mut);font-weight:400}
+.lead{max-width:62ch;color:var(--mut);margin:8px 0 0}
+</style>
+<style>
+.sug{background:var(--soft)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.form .full{grid-column:1/-1}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.queue{margin-top:16px;display:grid;gap:8px}
+.queue div{background:var(--card);border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.org{background:var(--red);color:#fff;border-radius:18px;padding:24px;align-self:start}
+.org p{opacity:.95}
+.org button{background:#fff;color:var(--red);border-color:#fff}
+footer{padding:24px max(5vw,16px);border-top:1.5px solid var(--line)}
+footer a{color:inherit}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#1d1713;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:9;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<section class="band sug">
+ <div class="wrap two" style="margin-top:0">
+  <div>
+   <h2>Conhece um forró que não tá no mapa?</h2>
+   <p class="lead">Manda pra gente o nome, a cidade, o dia e o Instagram da casa. A gente confere e coloca no mapa. Viu um forró que mudou de dia ou acabou? Avisa também: quem dança é quem mantém o mapa vivo.</p>
+   <a class="cta" href="https://ig.me/m/forronomapa" target="_blank" rel="noopener">Mandar no Instagram</a>
+  </div>
+  <div class="org">
+   <h3 style="font-size:26px">É organizador ou dono da casa?</h3>
+   <p>Seu forró pode estar aqui de graça, com dia, horário, banda da noite e o link do seu Instagram. É divulgação para forrozeiros do país inteiro, inclusive quem está viajando e quer saber onde dançar.</p>
+   <a class="cta" href="https://ig.me/m/forronomapa" target="_blank" rel="noopener">Falar com a gente</a>
+  </div>
+ </div>
+</section>
+<footer class="note">Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Os horários vêm das agendas de forró de cada cidade, dos perfis das casas, de guias e de jornais locais, com a fonte e a data em cada forró. Agradecimento às agendas que fazem esse trabalho todo dia, como a <a href="https://www.instagram.com/agendadoforrosp/">Agenda do Forró SP</a>, a <a href="https://www.instagram.com/agendadeforro/">@agendadeforro</a>, o <a href="https://www.instagram.com/forropesadobh/">Forró Pesado BH</a>, o <a href="https://www.instagram.com/agendaforronorio/">@agendaforronorio</a>, o <a href="https://www.instagram.com/forrodesalvador/">@forrodesalvador</a> e o <a href="https://esseforroenosso.com.br/">Esse Forró é Nosso</a>. Antes de sair de casa, confira no Instagram do forró. Mapa: © colaboradores do OpenStreetMap.</footer>
+<script src="leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
