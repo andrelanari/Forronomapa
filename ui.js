@@ -7,6 +7,12 @@ const fr=a=>a<=30?['ok','Confirmado']:a<=90?['mid','Sem confirmação recente']:
 const COL={ok:'#3e8a52',mid:'#d98e04',old:'#8a8580'};
 const enc=encodeURIComponent;
 const byId=id=>F.find(f=>f.id==id);
+const slug=f=>(f.n+' '+f.c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const linkOf=f=>location.origin+location.pathname+'#f='+slug(f);
+async function share(f){const url=linkOf(f),e0=f.ev[0],text=`${f.n} (${f.c}): ${f.ev.map(e=>D[e.d].toLowerCase()).join(', ')}. Vi no Forró no Mapa:`;
+  if(navigator.share){try{await navigator.share({title:f.n+' · Forró no Mapa',text,url});return}catch(e){if(e&&e.name=='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiado! É só colar no WhatsApp ou no Instagram.')}catch(e){prompt('Copie o link:',url)}}
+function flash(t){const b=$('#shareok');if(b){b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,3000)}}
 const dopt=Object.entries(D).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 const uopt=[...S].sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
 $('#fd').insertAdjacentHTML('beforeend',dopt);$('#fu').insertAdjacentHTML('beforeend',uopt);
@@ -42,7 +48,7 @@ function drawPins(){layer.clearLayers();
 
 function links(f){const uf=f.u.toUpperCase(),q=`${f.n} ${f.b} ${f.c}`;
   const mq=[f.n,f.ad,f.b,f.c+' - '+uf].filter(Boolean).join(', ');
-  return `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${enc(mq)}" target="_blank" rel="noopener">Como chegar</a>${f.ig?`<a class="ig" href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:`<a class="ig" href="https://www.google.com/search?q=${enc(q+' instagram')}" target="_blank" rel="noopener">Procurar Instagram</a>`}${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">Fonte: ${esc(f.sn)}</a>`:''}</div>`}
+  return `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${enc(mq)}" target="_blank" rel="noopener">Como chegar</a>${f.ig?`<a class="ig" href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:`<a class="ig" href="https://www.google.com/search?q=${enc(q+' instagram')}" target="_blank" rel="noopener">Procurar Instagram</a>`}${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">Fonte: ${esc(f.sn)}</a>`:''}<button type="button" class="shr" data-share="${f.id}">Compartilhar este forró</button></div><p id="shareok" class="note" hidden></p>`}
 function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom')?'neste':'nesta',L1=F.filter(f=>inRegion(f)&&f.ev.some(e=>e.d==td));
   const lbl=$('#fu').selectedOptions[0]?.textContent||'',onde=$('#fu').value?'em '+esc(lbl):'no Brasil';
   $('#hoje').innerHTML=`<div class="hj-top"><h2>Tem forró hoje?</h2><span>${L1.length?`Sim! ${L1.length} forró${L1.length>1?'s':''} ${onde} ${nst} ${D[td].toLowerCase()}`:`Nenhum forró no mapa ${onde} ${nst} ${D[td].toLowerCase()}. Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Conta pra gente!</a>`}</span>${L1.length?'<button id="hjall">Ver todos no mapa</button>':''}</div>
@@ -62,11 +68,12 @@ function render(){
   <p class="note fix">Mudou o dia, o horário ou acabou? <a href="${IG_DM}" target="_blank" rel="noopener">Avise a gente no Instagram</a>. Quem dança é quem mantém o mapa vivo.</p>`}
   else $('#detail').innerHTML=`<h3>Escolha um forró</h3><p class="note">Toque num ponto do mapa ou num nome da lista para ver dia, horário, endereço e o Instagram da casa.</p><p class="note"><span class="tag ok">Confirmado</span> fonte dos últimos 30 dias · <span class="tag mid">Atenção</span> 31 a 90 dias · <span class="tag old">Verificar</span> mais antiga</p>`;
 }
-function pick(id,fly=true){sel=+id;const f=byId(sel);render();
+function pick(id,fly=true){sel=+id;const f=byId(sel);render();if(f)try{history.replaceState(null,'','#f='+slug(f))}catch(e){}
   if(f&&f.la!=null&&fly)map.flyTo([f.la,f.lo],Math.max(map.getZoom(),14),{duration:.6})}
 function refilter(){if(sel&&!match(byId(sel)))sel=null;render()}
 $('#hoje').addEventListener('click',e=>{if(e.target.id=='hjall'){$('#fd').value=DK[new Date().getDay()];refilter();regionView();return}
   const b=e.target.closest('.hj');if(b){if(!match(byId(b.dataset.id)))$('#fd').value='';pick(b.dataset.id);$('#map').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#detail').addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(b)share(byId(b.dataset.share))});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b){pick(b.dataset.id);if(innerWidth<860)$('#map').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('#fu').addEventListener('change',()=>{sel=null;regionView();render()});
 ['#fd','#fa','#fg'].forEach(s=>$(s).addEventListener('change',refilter));
@@ -84,3 +91,6 @@ $('#near').addEventListener('click',()=>{const b=$('#near');
 });
 $('#total').textContent=`${F.length} forrós em ${new Set(F.map(f=>f.c)).size} cidades`;
 render();
+(function(){const m=location.hash.match(/^#f=([a-z0-9-]+)/);if(!m)return;const f=F.find(x=>slug(x)==m[1]);if(!f)return;
+  const s=$('#fu'),o=[...s.options].map(x=>x.value);s.value=f.gsp?'gsp':f.gbh?'gbh':o.includes('c:'+f.c)?'c:'+f.c:f.u;regionView();pick(f.id,false);
+  if(f.la!=null)map.setView([f.la,f.lo],15);setTimeout(()=>$('#detail').scrollIntoView({block:'start'}),300)})();
