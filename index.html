@@ -117,6 +117,7 @@ header .note{color:#7a5f4a;margin-top:12px}
 .fix{margin-top:14px}.fix a,.hj-top a,.detail a{color:var(--red);font-weight:600}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;margin-top:14px}
 .org .cta{background:#fff;color:var(--red)}
+#agenda:empty{display:none}#agenda{margin:-4px 0 14px;padding:12px 16px;border-radius:12px;background:#fff7e6;border:1px solid #e6d6b4;font-size:15px}#agenda a{color:var(--red);font-weight:700}
 .stat{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;color:var(--leaf);margin-top:14px}
 </style>
 <main class="band">
@@ -131,6 +132,7 @@ header .note{color:#7a5f4a;margin-top:12px}
    <label class="ck"><input type="checkbox" id="fg"> Grátis</label>
    <span class="note" id="count"></span>
   </div>
+  <div id="agenda" aria-live="polite"></div>
   <div class="grid">
    <div class="map">
     <div id="map" role="region" aria-label="Mapa dos forrós"></div>
@@ -190,7 +192,7 @@ footer a{color:inherit}
   </div>
  </div>
 </section>
-<footer class="note">Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Os horários vêm das agendas de forró de cada cidade, dos perfis das casas, de guias e de jornais locais, com a fonte e a data em cada forró. Agradecimento às agendas que fazem esse trabalho todo dia, como a <a href="https://www.instagram.com/agendadoforrosp/">Agenda do Forró SP</a>, a <a href="https://www.instagram.com/agendadeforro/">@agendadeforro</a>, o <a href="https://www.instagram.com/forropesadobh/">Forró Pesado BH</a>, o <a href="https://www.instagram.com/agendaforronorio/">@agendaforronorio</a>, o <a href="https://www.instagram.com/forrodesalvador/">@forrodesalvador</a> e o <a href="https://esseforroenosso.com.br/">Esse Forró é Nosso</a>. Antes de sair de casa, confira no Instagram do forró. Mapa: © colaboradores do OpenStreetMap.</footer>
+<footer class="note"><p style="margin:0 0 8px"><b>Siga as agendas de forró da sua cidade.</b> Elas fazem esse trabalho toda semana, e muitos horários do mapa vêm delas: <a href="https://www.instagram.com/agendadoforrosp/">@agendadoforrosp</a> e <a href="https://www.instagram.com/agendadeforro/">@agendadeforro</a> (São Paulo), <a href="https://www.instagram.com/agendaforronorio/">@agendaforronorio</a> (Rio), <a href="https://www.instagram.com/forropesadobh/">@forropesadobh</a> (BH), <a href="https://www.instagram.com/forrodesalvador/">@forrodesalvador</a> (Salvador), <a href="https://www.instagram.com/lelele_godoy/">@lelele_godoy</a> e <a href="https://esseforroenosso.com.br/agenda.html">Esse Forró é Nosso</a> (Brasília), <a href="https://www.instagram.com/forro_fiucuritiba/">@forro_fiucuritiba</a> (Curitiba), <a href="https://www.instagram.com/forrovilavelhaoficial/">@forrovilavelhaoficial</a> (Grande Vitória) e <a href="https://www.instagram.com/forroemitacare/">@forroemitacare</a> (Itacaré).</p><p style="margin:0">Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p></footer>
 <script src="leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="ui.js"></script>

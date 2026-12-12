@@ -11,6 +11,13 @@ const dopt=Object.entries(D).map(([k,v])=>`<option value="${k}">${v}</option>`).
 const uopt=[...S].sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
 $('#fd').insertAdjacentHTML('beforeend',dopt);$('#fu').insertAdjacentHTML('beforeend',uopt);
 
+
+const AG={gsp:[['agendadoforrosp'],['agendadeforro']],sp:[['agendadoforrosp'],['agendadeforro']],gbh:[['forropesadobh']],mg:[['forropesadobh']],rj:[['agendaforronorio']],ba:[['forrodesalvador']],df:[['lelele_godoy'],['esseforroenosso.com.br','https://esseforroenosso.com.br/agenda.html']],pr:[['forro_fiucuritiba']],es:[['forrovilavelhaoficial']],'c:Itacaré':[['forroemitacare']]};
+function renderAgenda(){const r=$('#fu').value;let k=r;
+  if(r.startsWith('c:')){const f=F.find(x=>x.c==r.slice(2));k=AG[r]?r:(f?(f.gsp?'gsp':f.gbh?'gbh':f.u):'')}
+  const L1=AG[k];const lbl=$('#fu').selectedOptions[0]?.textContent||'';
+  $('#agenda').innerHTML=L1?`Quer a programação completa da semana em ${esc(lbl)}? Siga ${L1.map(([h,url])=>`<a href="${esc(url||'https://www.instagram.com/'+h+'/')}" target="_blank" rel="noopener">${url?esc(h):'@'+esc(h)}</a>`).join(' e ')}, ${L1.length>1?'as agendas':'a agenda'} de forró da cidade.`:''}
+
 /* mapa */
 const BR=[[-33.8,-74],[5.3,-34.7]];
 const map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,minZoom:3,maxBounds:[[-40,-85],[12,-25]]}).fitBounds(BR);
@@ -41,7 +48,7 @@ function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom'
   $('#hoje').innerHTML=`<div class="hj-top"><h2>Tem forró hoje?</h2><span>${L1.length?`Sim! ${L1.length} forró${L1.length>1?'s':''} ${onde} ${nst} ${D[td].toLowerCase()}`:`Nenhum forró no mapa ${onde} ${nst} ${D[td].toLowerCase()}. Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Conta pra gente!</a>`}</span>${L1.length?'<button id="hjall">Ver todos no mapa</button>':''}</div>
   <div class="hj-row">${L1.sort((a,b)=>a.age-b.age).map(f=>{const e=f.ev.find(x=>x.d==td),[k]=fr(f.age);return `<button class="hj" data-id="${f.id}"><span class="dot ${k}"></span><b>${esc(f.n)}</b><small>${esc(f.b||f.c)}</small><small>${esc(e.h)}${e.a?' · tem aula':''}${e.g?' · grátis':''}</small></button>`}).join('')}</div>`}
 function render(){
-  drawPins();renderHoje();
+  drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size;
   $('#count').textContent=`${vis.length} forró${vis.length==1?'':'s'} em ${cities} cidade${cities==1?'':'s'}`;
   $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>D[x.d].slice(0,3)+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0])).join(', ')}</small></span><span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span></button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
