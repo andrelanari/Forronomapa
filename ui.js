@@ -51,11 +51,11 @@ function render(){
   drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size;
   $('#count').textContent=`${vis.length} forró${vis.length==1?'':'s'} em ${cities} cidade${cities==1?'':'s'}`;
-  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>D[x.d].slice(0,3)+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0])).join(', ')}</small></span><span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span></button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
+  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>D[x.d].slice(0,3)+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0])).join(', ')}</small></span><span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span></button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
   const f=byId(sel);
   if(f){const[k,l]=fr(f.age);
   $('#detail').innerHTML=`<span class="tag ${k}">${l}</span><h3>${esc(f.n)}</h3>
-  <div class="note">${esc(f.note)}</div>
+  <div class="note">${esc(f.note)}</div>${f.tip?`<div class="tip">💛 Dica de <a href="https://www.instagram.com/${enc(f.tip)}/" target="_blank" rel="noopener">@${esc(f.tip)}</a>. Valeu por ajudar a manter o mapa vivo!</div>`:''}
   <dl class="facts"><dt>Onde</dt><dd>${esc(f.b)}${f.b?', ':''}${esc(f.c)} (${f.u.toUpperCase()})</dd>${f.ad?`<dt>Endereço</dt><dd>${esc(f.ad)}</dd>`:''}</dl>
   <div class="prog">${f.ev.map(e=>`<div><b>${D[e.d]}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}<br>${e.a?`<span class="mini">${e.a=='sim'?'Tem aula':'Aula '+esc(e.a)}</span>`:''}${e.g?`<span class="mini g">Grátis</span>`:''}</span></div>`).join('')}</div>
   ${links(f)}
