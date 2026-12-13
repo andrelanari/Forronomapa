@@ -244,6 +244,7 @@ OTH.forEach(([n,b,c,u,lo,la,ad,ev,ig,sn,su,dt,by])=>F.push({id:F.length+1,n,b,z:
 // [nome,bairro,cidade,uf,lon,lat,endereço,'AAAA-MM-DD',horário,descrição,aula,grátis,ig,fonteNome,fonteUrl,dataFonte,dicaDe]
 const EVT=[
 ['Encontro de Forró na Rua Abertha do Moinho (Dia Nacional do Forró)','Moinho','Juiz de Fora','mg',-43.3600,-21.7550,'Rua Bertha Halfeld Paletta, 377',  '2026-12-13','16h','Aulão com o Prof. Paulo Vidal e DJ Kalango com o melhor do forró. Pra quem ama dançar e pra quem quer começar. Informações: (32) 98858-6228','sim','sim','paulovidaldance','Instagram de Paulo Vidal','https://www.instagram.com/paulovidaldance/','2026-12-13','paulovidaldance'],
+['Forró Jambu na Confra da Casa de Rock','','Parauapebas','pa',-49.9020,-6.0680,'Casa de Rock Pub',  '2026-12-13','19h','Confra da Casa de Rock: Guerra! acústico às 18h, Forró Jambu às 19h, depois Luciano e FlashRock','','','casaderock52','Forró Jambu (@forro_jambu)','https://www.instagram.com/forro_jambu/','2026-12-13','forro_jambu'],
 ];
 {const t=new Date(),td=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,DKs=['dom','seg','ter','qua','qui','sex','sab'];
 EVT.filter(e=>e[7]>=td).forEach(([n,b,c,u,lo,la,ad,date,h,t2,a,g,ig,sn,su,dt,by])=>{const d=DKs[new Date(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10)).getDay()];
