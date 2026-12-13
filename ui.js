@@ -9,7 +9,7 @@ const enc=encodeURIComponent;
 const byId=id=>F.find(f=>f.id==id);
 const slug=f=>(f.n+' '+f.c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const linkOf=f=>location.origin+location.pathname+'#f='+slug(f);
-async function share(f){const url=linkOf(f),e0=f.ev[0],text=`${f.n} (${f.c}): ${f.ev.map(e=>D[e.d].toLowerCase()).join(', ')}. Vi no Forró no Mapa:`;
+async function share(f){const url=linkOf(f),e0=f.ev[0],text=`${f.n} (${f.c}): ${f.ev.map(e=>DL(e.d).toLowerCase()).join(', ')}. Vi no Forró no Mapa:`;
   if(navigator.share){try{await navigator.share({title:f.n+' · Forró no Mapa',text,url});return}catch(e){if(e&&e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiado! É só colar no WhatsApp ou no Instagram.')}catch(e){prompt('Copie o link:',url)}}
 function flash(t){const b=$('#shareok');if(b){b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,3000)}}
@@ -52,7 +52,7 @@ function regionView(){const r=$('#fu').value;
   if(L1.length){const b=L.latLngBounds(L1.map(f=>[f.la,f.lo]));map.fitBounds(b.pad(.25),{maxZoom:14})}else map.fitBounds(BR)}
 function drawPins(){layer.clearLayers();
   F.filter(f=>f.la!=null&&match(f)).sort((a,b)=>(a.id==sel)-(b.id==sel)).forEach(f=>{const[k]=fr(f.age),s=f.id==sel;
-    const m=L.circleMarker([f.la,f.lo],{radius:s?11:7,color:s?'#3b1f0e':'#fff',weight:s?3:2,fillColor:COL[k],fillOpacity:1}).addTo(layer);
+    const m=L.circleMarker([f.la,f.lo],f.vr?{radius:s?11:7,color:s?'#3b1f0e':'#fff',weight:s?3:2.5,dashArray:s?null:'3 2',fillColor:'#8a5cc7',fillOpacity:1}:{radius:s?11:7,color:s?'#3b1f0e':'#fff',weight:s?3:2,fillColor:COL[k],fillOpacity:1}).addTo(layer);
     m.bindTooltip(`${esc(f.n)} · ${esc(f.b||f.c)}`);m.on('click',()=>pick(f.id,false));MK[f.id]=m})}
 
 function links(f){const uf=f.u.toUpperCase(),q=`${f.n} ${f.b} ${f.c}`;
@@ -66,13 +66,13 @@ function render(){
   drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size;
   $('#count').textContent=`${vis.length} forró${vis.length==1?'':'s'} em ${cities} cidade${cities==1?'':'s'}`;
-  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>D[x.d].slice(0,3)+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0])).join(', ')}</small></span><span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span></button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
+  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>DL(x.d).slice(0,3)+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0])).join(', ')}</small></span>${f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span>`}</button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
   const f=byId(sel);
   if(f){const[k,l]=fr(f.age);
-  $('#detail').innerHTML=`<span class="tag ${k}">${l}</span><h3>${esc(f.n)}</h3>
+  $('#detail').innerHTML=`${f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${l}</span>`}<h3>${esc(f.n)}</h3>${f.vr?`<div class="vrn">📅 <b>Esse forró não tem dia fixo.</b> Rola de tempos em tempos, então confira a próxima data no Instagram${f.ig?` <a href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:''} antes de ir.</div>`:''}
   <div class="note">${esc(f.note)}</div>${f.tip?`<div class="tip">💛 Dica de <a href="https://www.instagram.com/${enc(f.tip)}/" target="_blank" rel="noopener">@${esc(f.tip)}</a>. Valeu por ajudar a manter o mapa vivo!</div>`:''}
   <dl class="facts"><dt>Onde</dt><dd>${esc(f.b)}${f.b?', ':''}${esc(f.c)} (${f.u.toUpperCase()})</dd>${f.ad?`<dt>Endereço</dt><dd>${esc(f.ad)}</dd>`:''}</dl>
-  <div class="prog">${f.ev.map(e=>`<div><b>${D[e.d]}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}<br>${e.a?`<span class="mini">${e.a=='sim'?'Tem aula':'Aula '+esc(e.a)}</span>`:''}${e.g?`<span class="mini g">Grátis</span>`:''}</span></div>`).join('')}</div>
+  <div class="prog">${f.ev.map(e=>`<div><b>${DL(e.d)}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}<br>${e.a?`<span class="mini">${e.a=='sim'?'Tem aula':'Aula '+esc(e.a)}</span>`:''}${e.g?`<span class="mini g">Grátis</span>`:''}</span></div>`).join('')}</div>
   ${links(f)}
   <p class="note fix">Mudou o dia, o horário ou acabou? <a href="${IG_DM}" target="_blank" rel="noopener">Avise a gente no Instagram</a>. Quem dança é quem mantém o mapa vivo.</p>`}
   else $('#detail').innerHTML=`<h3>Escolha um forró</h3><p class="note">Toque num ponto do mapa ou num nome da lista para ver dia, horário, endereço e o Instagram da casa.</p><p class="note"><span class="tag ok">Confirmado</span> fonte dos últimos 30 dias · <span class="tag mid">Atenção</span> 31 a 90 dias · <span class="tag old">Verificar</span> mais antiga</p>`;
