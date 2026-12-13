@@ -27,7 +27,7 @@ const rl=()=>{const o=$('#fu').selectedOptions[0];return o?(o.dataset.l||o.textC
 $('#fd').insertAdjacentHTML('beforeend',dopt);$('#fu').insertAdjacentHTML('beforeend',uopt);
 
 
-const AG={gsp:[['agendadoforrosp'],['agendadeforro']],sp:[['agendadoforrosp'],['agendadeforro']],gbh:[['forropesadobh']],mg:[['forropesadobh']],rj:[['agendaforronorio']],ba:[['forrodesalvador']],df:[['lelele_godoy'],['esseforroenosso.com.br','https://esseforroenosso.com.br/agenda.html']],pr:[['forro_fiucuritiba']],es:[['forrovilavelhaoficial']],'c:Itacaré':[['forroemitacare']]};
+const AG={gsp:[['agendadoforrosp'],['agendadeforro']],sp:[['agendadoforrosp'],['agendadeforro']],gbh:[['forropesadobh']],mg:[['forropesadobh']],rj:[['agendaforronorio']],ba:[['forrodesalvador']],df:[['lelele_godoy'],['esseforroenosso.com.br','https://esseforroenosso.com.br/agenda.html']],pr:[['forro_fiucuritiba']],es:[['forrovilavelhaoficial']],'c:Itacaré':[['forroemitacare']],'c:São Carlos':[['temforroemsaocarlos']],'c:Araraquara':[['temforroemsaocarlos']],'c:Ribeirão Preto':[['temforroemsaocarlos']]};
 function renderAgenda(){const r=$('#fu').value;let k=r;
   if(r.startsWith('c:')){const f=F.find(x=>x.c==r.slice(2));k=AG[r]?r:(f?(f.gsp?'gsp':f.gbh?'gbh':f.u):'')}
   const L1=AG[k];const lbl=rl();
