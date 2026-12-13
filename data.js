@@ -234,3 +234,11 @@ REAL.forEach(([n,b,z,lo,la,ad,ev])=>{const last=Math.max(...ev.map(e=>e[5]));F.p
 BHD.forEach(([n,b,c,lo,la,ad,ev])=>F.push({id:F.length+1,n,b,z:'',c,u:'mg',gbh:1,ad,lo,la,x:lo==null?null:px(lo),y:la==null?null:py(la),
   ev:ev.map(([d,h,t])=>({d,h:h||'horário a confirmar',t,a:'',g:''})),age:since(8),src:'bh',sn:'Forró Pesado BH',su:'https://www.instagram.com/forropesadobh/',note:'No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)',by:'',c2:0,flag:''}));
 OTH.forEach(([n,b,c,u,lo,la,ad,ev,ig,sn,su,dt,by])=>F.push({id:F.length+1,n,b,z:'',c,u,ad,ig,tip:by||'',gsp:['São Paulo','Osasco','Guarulhos','Santo André','Taboão da Serra'].includes(c)?1:0,gbh:['Belo Horizonte','Contagem'].includes(c)?1:0,lo,la,x:px(lo),y:py(la),ev:ev.map(([d,h,t,a,g])=>({d,h,t,a,g})),vr:ev.some(e=>e[0]=='var')?1:0,age:sinceD(dt),sn,su,note:`Citado por ${sn} (${fmtD(dt)})`,by:'',c2:0,flag:''}));
+// Eventos com data única: aparecem até o dia do evento e saem do mapa sozinhos depois.
+// [nome,bairro,cidade,uf,lon,lat,endereço,'AAAA-MM-DD',horário,descrição,aula,grátis,ig,fonteNome,fonteUrl,dataFonte,dicaDe]
+const EVT=[
+['Encontro de Forró na Rua Abertha do Moinho (Dia Nacional do Forró)','Moinho','Juiz de Fora','mg',-43.3600,-21.7550,'Rua Bertha Halfeld Paletta, 377',  '2026-12-13','16h','Aulão com o Prof. Paulo Vidal e DJ Kalango com o melhor do forró. Pra quem ama dançar e pra quem quer começar. Informações: (32) 98858-6228','sim','sim','paulovidaldance','Instagram de Paulo Vidal','https://www.instagram.com/paulovidaldance/','2026-12-13','paulovidaldance'],
+];
+{const t=new Date(),td=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,DKs=['dom','seg','ter','qua','qui','sex','sab'];
+EVT.filter(e=>e[7]>=td).forEach(([n,b,c,u,lo,la,ad,date,h,t2,a,g,ig,sn,su,dt,by])=>{const d=DKs[new Date(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10)).getDay()];
+  F.push({id:F.length+1,n,b,z:'',c,u,ad,ig,tip:by||'',gsp:0,gbh:['Belo Horizonte','Contagem'].includes(c)?1:0,lo,la,x:px(lo),y:py(la),ev:[{d,h,t:t2,a,g}],evd:date,vr:0,age:sinceD(dt),sn,su,note:`Citado por ${sn} (${fmtD(dt)})`,by:'',c2:0,flag:''})})}
