@@ -56,7 +56,7 @@ function drawPins(){layer.clearLayers();
     m.bindTooltip(`${esc(f.n)} · ${esc(f.b||f.c)}`);m.on('click',()=>pick(f.id,false));MK[f.id]=m})}
 
 function links(f){const uf=f.u.toUpperCase(),q=`${f.n} ${f.b} ${f.c}`;
-  const mq=[f.n,f.ad,f.b,f.c+' - '+uf].filter(Boolean).join(', ');
+  const vago=x=>/a confirmar|local varia/i.test(x),mq=[...new Set([f.n,f.ad,f.b].filter(x=>x&&!vago(x)))].concat(f.c+' - '+uf).join(', ');
   return `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${enc(mq)}" target="_blank" rel="noopener">Como chegar</a>${f.ig?`<a class="ig" href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:`<a class="ig" href="https://www.google.com/search?q=${enc(q+' instagram')}" target="_blank" rel="noopener">Procurar Instagram</a>`}${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">Fonte: ${esc(f.sn)}</a>`:''}<button type="button" class="shr" data-share="${f.id}">Compartilhar este forró</button></div><p id="shareok" class="note" hidden></p>`}
 function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom')?'neste':'nesta',L1=F.filter(f=>inRegion(f)&&f.ev.some(HOJE));
   const lbl=rl(),onde=$('#fu').value?'em '+esc(lbl):'no Brasil';
