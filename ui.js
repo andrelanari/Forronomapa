@@ -45,7 +45,7 @@ function evs(f){const d=$('#fd').value;return f.ev.filter(e=>!d||e.d==d)}
 function inRegion(f){const r=$('#fu').value;return !(r=='gsp'?!f.gsp:r=='gbh'?!f.gbh:r.startsWith('c:')?f.c!=r.slice(2):(r&&f.u!=r))}
 const isE=f=>f.k=='esc';
 function kindOk(f){const k=$('#fk').value;return k=='all'||(k=='esc'?isE(f):!isE(f))}
-function match(f){if(!inRegion(f)||!kindOk(f))return false;if(isE(f)&&!$('#fd').value)return !$('#fg').checked;const e=evs(f);return e.length&&(!$('#fa').checked||e.some(x=>x.a))&&(!$('#fg').checked||e.some(x=>x.g))}
+function match(f){if(!inRegion(f)||!kindOk(f))return false;if(isE(f)&&!$('#fd').value)return !$('#fg').checked;if(isE(f)&&f.rec)return false;const e=evs(f);return e.length&&(!$('#fa').checked||e.some(x=>x.a))&&(!$('#fg').checked||e.some(x=>x.g))}
 function regionView(){const r=$('#fu').value;
   if(!r){map.fitBounds(BR);return}
   if(r=='gsp'){map.fitBounds([[-23.75,-46.85],[-23.42,-46.42]]);return}
@@ -68,10 +68,10 @@ function render(){
   drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size,ne=vis.filter(isE).length,nf=vis.length-ne;
   $('#count').textContent=[nf?`${nf} forró${nf==1?'':'s'}`:'',ne?`${ne} escola${ne==1?'':'s'}`:''].filter(Boolean).join(' e ')+` em ${cities} cidade${cities==1?'':'s'}`;
-  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>(x.d=='var'?'horários a confirmar':(x.n?x.n+'º '+D[x.d].slice(0,3).toLowerCase():DL(x.d).slice(0,3))+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0]))).join(', ')}</small></span>${isE(f)?'<span class="tag esc">Escola</span>':f.evd?`<span class="tag ev">Evento ${fmtD(f.evd).slice(0,5)}</span>`:f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span>`}</button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
+  $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>(x.d=='var'?'horários a confirmar':(x.n?x.n+'º '+D[x.d].slice(0,3).toLowerCase():DL(x.d).slice(0,3))+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0]))).join(', ')}</small></span>${isE(f)?(f.rec?'<span class="tag old">Em recesso</span>':'<span class="tag esc">Escola</span>'):f.evd?`<span class="tag ev">Evento ${fmtD(f.evd).slice(0,5)}</span>`:f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span>`}</button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
   const f=byId(sel);
   if(f&&isE(f)){const yn=v=>v=='sim'?'Sim':v=='nao'?'Não':v||'Pergunte à escola';
-  $('#detail').innerHTML=`<span class="tag esc">Escola de forró</span><h3>${esc(f.n)}</h3><div class="note">${esc(f.note)}</div>
+  $('#detail').innerHTML=`<span class="tag esc">Escola de forró</span><h3>${esc(f.n)}</h3>${f.rec?`<div class="vrn">📅 <b>${esc(f.rec)}</b></div>`:''}<div class="note">${esc(f.note)}</div>
   <dl class="facts"><dt>Onde</dt><dd>${esc(f.b)}${f.b?', ':''}${esc(f.c)} (${f.u.toUpperCase()})</dd>${f.ad?`<dt>Endereço</dt><dd>${esc(f.ad)}</dd>`:''}<dt>Aula avulsa</dt><dd>${esc(yn(f.av))}</dd><dt>Aula experimental</dt><dd>${esc(yn(f.ex))}</dd><dt>Precisa de par</dt><dd>${esc(yn(f.par))}</dd></dl>
   <div class="prog">${f.ev.map(e=>`<div><b>${e.d=='var'?'Turmas':DL(e.d)}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}</span></div>`).join('')}</div>${f.obs?`<p class="note">${esc(f.obs)}</p>`:''}
   ${links(f).replace('Compartilhar este forró','Compartilhar esta escola')}
