@@ -39,7 +39,13 @@ const BR=[[-33.8,-74],[5.3,-34.7]];
 const TOQUE=matchMedia('(pointer:coarse)').matches;
 const map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!TOQUE,minZoom:3,maxBounds:[[-40,-85],[12,-25]]}).fitBounds(BR);
 if(TOQUE){const m=$('#map'),dica=document.createElement('div');dica.className='dica-mapa';dica.textContent='Use dois dedos para mover o mapa';dica.hidden=true;m.appendChild(dica);let t0;
-  m.addEventListener('touchmove',e=>{if(e.touches.length==1){dica.hidden=false;clearTimeout(t0);t0=setTimeout(()=>dica.hidden=true,1500)}else dica.hidden=true},{passive:true})}
+  // Depois que um segundo dedo encosta, o aviso só volta a aparecer quando todos os dedos saírem da tela.
+  let doisDedos=false;const some=()=>{clearTimeout(t0);dica.hidden=true};
+  m.addEventListener('touchstart',e=>{if(e.touches.length>1){doisDedos=true;some()}},{passive:true});
+  m.addEventListener('touchmove',e=>{if(e.touches.length>1){doisDedos=true;some();return}
+    if(!doisDedos){dica.hidden=false;clearTimeout(t0);t0=setTimeout(some,1200)}},{passive:true});
+  const fim=e=>{if(!e.touches.length)doisDedos=false};m.addEventListener('touchend',fim,{passive:true});m.addEventListener('touchcancel',fim,{passive:true});
+  map.on('movestart zoomstart',some)}
 L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
