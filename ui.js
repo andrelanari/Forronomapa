@@ -35,7 +35,11 @@ function renderAgenda(){const r=$('#fu').value;let k=r;
 
 /* mapa */
 const BR=[[-33.8,-74],[5.3,-34.7]];
-const map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,minZoom:3,maxBounds:[[-40,-85],[12,-25]]}).fitBounds(BR);
+// No celular, um dedo rola a página e dois dedos mexem no mapa (para não prender quem está rolando o site).
+const TOQUE=matchMedia('(pointer:coarse)').matches;
+const map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!TOQUE,minZoom:3,maxBounds:[[-40,-85],[12,-25]]}).fitBounds(BR);
+if(TOQUE){const m=$('#map'),dica=document.createElement('div');dica.className='dica-mapa';dica.textContent='Use dois dedos para mover o mapa';dica.hidden=true;m.appendChild(dica);let t0;
+  m.addEventListener('touchmove',e=>{if(e.touches.length==1){dica.hidden=false;clearTimeout(t0);t0=setTimeout(()=>dica.hidden=true,1500)}else dica.hidden=true},{passive:true})}
 L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
