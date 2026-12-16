@@ -7,8 +7,8 @@ const fr=a=>a<=30?['ok','Confirmado']:a<=90?['mid','Sem confirmação recente']:
 const COL={ok:'#3e8a52',mid:'#d98e04',old:'#8a8580'};
 const enc=encodeURIComponent;
 const byId=id=>F.find(f=>f.id==id);
-const slug=f=>(f.n+' '+f.c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const linkOf=f=>location.origin+location.pathname+'#f='+slug(f);
+const slug=f=>(f.n+' '+f.c+(f.evd?' '+f.evd:'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const linkOf=f=>location.origin+location.pathname+'?f='+slug(f);
 async function share(f){const url=linkOf(f),e0=f.ev[0],text=`${f.n} (${f.c}): ${f.ev.map(e=>DL(e.d,e.n).toLowerCase()).join(', ')}. Vi no Forró no Mapa:`;
   if(navigator.share){try{await navigator.share({title:f.n+' · Forró no Mapa',text,url});return}catch(e){if(e&&e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiado! É só colar no WhatsApp ou no Instagram.')}catch(e){prompt('Copie o link:',url)}}
@@ -85,7 +85,7 @@ function render(){
   <p class="note fix">Mudou o dia, o horário ou acabou? <a href="${IG_DM}" target="_blank" rel="noopener">Avise a gente no Instagram</a>. Quem dança é quem mantém o mapa vivo.</p>`}
   else $('#detail').innerHTML=`<h3>Escolha um forró</h3><p class="note">Toque num ponto do mapa ou num nome da lista para ver dia, horário, endereço e o Instagram da casa.</p><p class="note"><span class="tag ok">Confirmado</span> fonte dos últimos 30 dias · <span class="tag mid">Atenção</span> 31 a 90 dias · <span class="tag old">Verificar</span> mais antiga</p>`;
 }
-function pick(id,fly=true){sel=+id;const f=byId(sel);render();if(f)try{history.replaceState(null,'','#f='+slug(f))}catch(e){}
+function pick(id,fly=true){sel=+id;const f=byId(sel);render();if(f)try{history.replaceState(null,'',location.pathname+'?f='+slug(f))}catch(e){}
   if(f&&f.la!=null&&fly)map.flyTo([f.la,f.lo],Math.max(map.getZoom(),14),{duration:.6})}
 function refilter(){if(sel&&!match(byId(sel)))sel=null;render()}
 $('#hoje').addEventListener('click',e=>{if(e.target.id=='hjall'){$('#fd').value=DK[new Date().getDay()];refilter();regionView();return}
@@ -108,6 +108,9 @@ $('#near').addEventListener('click',()=>{const b=$('#near');
 });
 {const FF=F.filter(f=>!isE(f));$('#total').textContent=`${FF.length} forrós em ${new Set(FF.map(f=>f.c)).size} cidades`}
 render();
-(function(){const m=location.hash.match(/^#f=([a-z0-9-]+)/);if(!m)return;const f=F.find(x=>slug(x)==m[1]);if(!f)return;
+// Link direto para um forró, escola ou evento: ?f=nome-cidade (e o formato antigo #f=). Funciona também com o site já aberto.
+function abrirLink(){const q=new URLSearchParams(location.search).get('f'),h=(location.hash.match(/^#f=([a-z0-9-]+)/)||[])[1],k=q||h;if(!k)return;
+  const f=F.find(x=>slug(x)==k)||F.find(x=>slug(x).startsWith(k));if(!f)return;
   const s=$('#fu'),o=[...s.options].map(x=>x.value);s.value=f.gsp?'gsp':f.gbh?'gbh':o.includes('c:'+f.c)?'c:'+f.c:f.u;regionView();pick(f.id,false);
-  if(f.la!=null)map.setView([f.la,f.lo],15);setTimeout(()=>$('#detail').scrollIntoView({block:'start'}),300)})();
+  if(f.la!=null)map.setView([f.la,f.lo],15);setTimeout(()=>$('#detail').scrollIntoView({block:'start'}),300)}
+abrirLink();addEventListener('hashchange',abrirLink);addEventListener('popstate',abrirLink);
