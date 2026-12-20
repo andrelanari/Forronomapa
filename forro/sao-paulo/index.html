@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forró em São Paulo (SP) hoje e toda semana | Forró no Mapa</title>
+<meta name="description" content="Onde tem forró em São Paulo: 53 forrós fixos e 5 escolas e aulas. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<link rel="canonical" href="https://forronomapa.com.br/forro/sao-paulo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forronomapa.com.br/forro/sao-paulo/">
+<meta property="og:title" content="Forró em São Paulo (SP) hoje e toda semana | Forró no Mapa">
+<meta property="og:description" content="Onde tem forró em São Paulo: 53 forrós fixos e 5 escolas e aulas. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<meta property="og:image" content="https://forronomapa.com.br/og.png">
+<meta name="theme-color" content="#f6eedb">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Brasil","item":"https://forronomapa.com.br/forro/"},{"@type":"ListItem","position":2,"name":"São Paulo","item":"https://forronomapa.com.br/forro/#sp"},{"@type":"ListItem","position":3,"name":"São Paulo","item":"https://forronomapa.com.br/forro/sao-paulo/"}]}]</script>
+<style>:root{color-scheme:light;--bg:#fdf9f1;--ink:#3b1f0e;--mut:#6b4a33;--red:#c8582e;--red2:#a9461f;--yel:#d9a23b;--line:#ecdfc8;--card:#fffdf7;--leaf:#3e7b5a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}h1,h2,h3,h4{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f6eedb;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:48px;height:48px;flex:none}
+.brand b{display:block;font:700 22px/1.1 Fredoka,sans-serif}.brand small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--red2)}
+.top .map{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#4a2511;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;gap:22px}
+.crumb{font-size:13px;color:var(--mut)}.crumb a{color:var(--mut)}
+h1{font-size:clamp(32px,6vw,48px);color:var(--red)}.lead{margin:8px 0 0;font-size:17px}
+#mini{height:260px;border-radius:16px;border:1.5px solid var(--line);background:#efe7d3}
+h2{font-size:24px}h3{font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+section{display:grid;gap:12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.fc{display:grid;gap:4px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--yel)}
+.fc.ev{box-shadow:4px 4px 0 var(--red)}.fc.esc{box-shadow:4px 4px 0 var(--leaf)}
+.fc h4{font:700 17px/1.25 Inter,sans-serif}.meta{margin:0;font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.when{margin:0;font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.tag{padding:2px 9px;border-radius:999px;font:600 12px Inter,sans-serif;background:#e6efe8;color:#2f5f45}.tag.g{background:#fbeccc;color:#7a5410}
+.go{margin-left:auto;font:600 13px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.src{margin:2px 0 0;font-size:12px;color:#8a6a52}.src a{color:#8a6a52}
+.rec{margin:0;padding:6px 10px;border-radius:10px;background:#fbeccc;color:#7a5410;font-size:13px;font-weight:600}
+.turmas{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}.turmas b{color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}.cities a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.cta{padding:16px;border-radius:14px;border:1.5px dashed #d9c7a3;background:#fffaf0}
+.cta a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(max-width:520px){.top .map{padding:0 12px}.brand small{display:none}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt=""><span><b>Forró no Mapa</b><small>Todo forró do Brasil num só lugar</small></span></a><a class="map" href="/">Abrir o mapa</a></header>
+<main>
+<nav class="crumb" aria-label="Você está em"><a href="/forro/">Brasil</a> › <a href="/forro/#sp">São Paulo</a> › São Paulo</nav>
+<div><h1>Forró em São Paulo</h1><p class="lead">53 forrós fixos e 5 escolas e aulas em São Paulo (SP). Tem forró todos os dias da semana. Cada um com dia, horário, endereço e a fonte da informação.</p></div>
+<div id="mini" role="img" aria-label="Mapa dos forrós de São Paulo"></div>
+<section><h2>Forró toda semana</h2><h3>Segunda</h3><div class="grid"><article class="fc"><h4>Camarote Fielzone</h4>
+<p class="meta"><b>18h</b> · Av. Miguel Ignácio Curi, 111, Artur Alvim</p>
+<p class="meta">Forró do Presidente · <a href="https://www.instagram.com/camarotefielzone/">@camarotefielzone</a></p>
+<div class="row"><a class="go" href="/?f=camarote-fielzone-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article><article class="fc"><h4>Estúdio Lâmina</h4>
+<p class="meta"><b>18h–00h</b> · Av. São João, 108, Centro Histórico</p>
+<p class="meta">Forró dos Ratos · <a href="https://www.instagram.com/estudiolamina/">@estudiolamina</a></p>
+<div class="row"><span class="tag">Aula 18h30–19h30</span><a class="go" href="/?f=estudio-lamina-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article><article class="fc"><h4>Remelexo</h4>
+<p class="meta"><b>20h30–03h</b> · R. Ferreira de Araújo, 1076, Pinheiros</p>
+<p class="meta">Forró de Terno · <a href="https://www.instagram.com/remelexobrasilorig/">@remelexobrasilorig</a></p>
+<div class="row"><a class="go" href="/?f=remelexo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article></div><h3>Terça</h3><div class="grid"><article class="fc"><h4>Be.cool</h4>
+<p class="meta"><b>20h30–23h</b> · R. Gonçalo Afonso, 120, Vila Madalena</p>
+<p class="meta">Rabecada e Rubacão · <a href="https://www.instagram.com/be.cool.sp/">@be.cool.sp</a></p>
+<div class="row"><a class="go" href="/?f=be-cool-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 08/12)</a></p></article><article class="fc"><h4>Casa de Francisca</h4>
+<p class="meta"><b>19h30</b> · R. Quintino Bocaiúva, 22, Sé</p>
+<p class="meta">Forró do Porão · <a href="https://www.instagram.com/casadefrancisca/">@casadefrancisca</a></p>
+<div class="row"><a class="go" href="/?f=casa-de-francisca-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 01/12)</a></p></article><article class="fc"><h4>Centro Cultural Butantã</h4>
+<p class="meta"><b>21h–00h</b> · R. Padre Justino, 674, Vila Pirajussara</p>
+<p class="meta">Forró do Querosene · <a href="https://www.instagram.com/centrobut/">@centrobut</a></p>
+<div class="row"><a class="go" href="/?f=centro-cultural-butanta-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Estação Cozinha Nordestina</h4>
+<p class="meta"><b>19h–23h</b> · Av. Bosque da Saúde, 67, sobreloja, Vila da Saúde</p>
+<p class="meta">Forró de Luxo</p>
+<div class="row"><a class="go" href="/?f=estacao-cozinha-nordestina-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 08/12)</a></p></article><article class="fc"><h4>Loirão Bar</h4>
+<p class="meta"><b>19h–00h30</b> · R. Lucas de Freitas de Azevedo, 47, Jardim São Paulo</p>
+<p class="meta">Forró na House</p>
+<div class="row"><span class="tag">Aula 19h–20h</span><a class="go" href="/?f=loirao-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 08/12)</a></p></article></div><h3>Quarta</h3><div class="grid"><article class="fc"><h4>Amazonas Bar</h4>
+<p class="meta"><b>19h</b> · R. Boturoca, 16, Butantã</p>
+<p class="meta">Forró em Vinil</p>
+<div class="row"><span class="tag">Aula 19h–20h</span><span class="tag g">Grátis</span><a class="go" href="/?f=amazonas-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bar do Nenel</h4>
+<p class="meta"><b>21h</b> · Av. Prof. Alfonso Bovero, 522, Sumaré</p>
+<p class="meta">Forró ao vivo · <a href="https://www.instagram.com/bardonenel/">@bardonenel</a></p>
+<div class="row"><a class="go" href="/?f=bar-do-nenel-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Bar Grandes Amigos</h4>
+<p class="meta"><b>19h</b> · R. Gurupá, 3, Perdizes</p>
+<p class="meta">Forró ao vivo</p>
+<div class="row"><a class="go" href="/?f=bar-grandes-amigos-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Candeia</h4>
+<p class="meta"><b>20h30–00h</b> · R. Treze de Maio, 570, Bela Vista</p>
+<p class="meta">Forró das Minas</p>
+<div class="row"><span class="tag">Aula 20h30</span><span class="tag g">Grátis</span><a class="go" href="/?f=candeia-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Canto da Ema</h4>
+<p class="meta"><b>20h–01h</b> · Av. Brig. Faria Lima, 364, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/cantodaema/">@cantodaema</a></p>
+<div class="row"><span class="tag">Aula 19h–20h</span><a class="go" href="/?f=canto-da-ema-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Centro Cultural Olido</h4>
+<p class="meta"><b>19h</b> · Av. São João, 473, Centro Histórico</p>
+<p class="meta">Forró no Olido (retirar ingresso no Sympla) · <a href="https://www.instagram.com/ccolido/">@ccolido</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=centro-cultural-olido-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Coringa</h4>
+<p class="meta"><b>18h30–01h</b> · R. Luís Murat, 370, Pinheiros</p>
+<p class="meta">Baile dos Ratos · <a href="https://www.instagram.com/coringa.mada/">@coringa.mada</a></p>
+<div class="row"><a class="go" href="/?f=coringa-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Diquina Bar Pompéia</h4>
+<p class="meta"><b>19h</b> · R. Estevão Barbosa, 53, Pompeia</p>
+
+<div class="row"><span class="tag">Aula 19h</span><span class="tag g">Grátis</span><a class="go" href="/?f=diquina-bar-pompeia-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Jai Club</h4>
+<p class="meta"><b>20h–04h</b> · R. Vergueiro, 2676, Vila Mariana</p>
+<p class="meta">Forró da Cidade · <a href="https://www.instagram.com/jaiclub/">@jaiclub</a></p>
+<div class="row"><span class="tag">Aula 19h–20h</span><a class="go" href="/?f=jai-club-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Miliduki</h4>
+<p class="meta"><b>18h–01h</b> · Av. Padre Sena Freitas, 125, Parque Artur Alvim</p>
+<p class="meta"><a href="https://www.instagram.com/milidukicasadeforro/">@milidukicasadeforro</a></p>
+<div class="row"><span class="tag">Aula 20h</span><a class="go" href="/?f=miliduki-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Nakka Bar</h4>
+<p class="meta"><b>19h–00h30</b> · R. Vilma, 51, São Miguel Paulista</p>
+<p class="meta">OEDM São Miguel · <a href="https://www.instagram.com/nakkabar/">@nakkabar</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=nakka-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Seu Vagem</h4>
+<p class="meta"><b>horário a confirmar</b> · Lapa</p>
+<p class="meta">Forró</p>
+<div class="row"><a class="go" href="/?f=seu-vagem-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://agendadoforrosp.com.br/casas">Citado por Site da Agenda do Forró SP (casas) (sem data)</a></p></article><article class="fc"><h4>Sirigoela</h4>
+<p class="meta"><b>horário a confirmar</b> · Bela Vista</p>
+<p class="meta">Forró · <a href="https://www.instagram.com/sirigoelabixiga/">@sirigoelabixiga</a></p>
+<div class="row"><a class="go" href="/?f=sirigoela-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://agendadoforrosp.com.br/casas">Citado por Site da Agenda do Forró SP (casas) (sem data)</a></p></article><article class="fc"><h4>Vaca Loca Espeto Bar</h4>
+<p class="meta"><b>20h</b> · Av. Ten. Laudelino F. do Amaral, 506, Vila Jacuí</p>
+
+<div class="row"><a class="go" href="/?f=vaca-loca-espeto-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 02/12)</a></p></article></div><h3>Quinta</h3><div class="grid"><article class="fc"><h4>Adega do Baguinho</h4>
+<p class="meta"><b>20h–01h</b> · R. Canabarro, 13, Vila Franca</p>
+
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=adega-do-baguinho-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Bar do Baixo</h4>
+<p class="meta"><b>20h–02h</b> · R. Girassol, 67, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/bardobaixo/">@bardobaixo</a></p>
+<div class="row"><a class="go" href="/?f=bar-do-baixo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Beco do Baixo</h4>
+<p class="meta"><b>19h–00h</b> · R. Girassol, 61, Vila Madalena</p>
+<p class="meta"><a href="https://www.instagram.com/becodobaixo/">@becodobaixo</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=beco-do-baixo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Bronx011</h4>
+<p class="meta"><b>20h–01h</b> · R. Inácio Pereira da Rocha, 359, Pinheiros</p>
+<p class="meta">Forró no Bronx · <a href="https://www.instagram.com/011bronx/">@011bronx</a></p>
+<div class="row"><span class="tag">Aula 19h30–20h30</span><a class="go" href="/?f=bronx011-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Canto da Ema</h4>
+<p class="meta"><b>20h30–01h</b> · Av. Brig. Faria Lima, 364, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/cantodaema/">@cantodaema</a></p>
+<div class="row"><span class="tag">Aula 19h30–20h30</span><a class="go" href="/?f=canto-da-ema-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Centro Cultural Butantã</h4>
+<p class="meta"><b>22h</b> · R. Padre Justino, 674, Vila Pirajussara</p>
+<p class="meta">A Lapa Lá · <a href="https://www.instagram.com/centrobut/">@centrobut</a></p>
+<div class="row"><a class="go" href="/?f=centro-cultural-butanta-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Centro Cultural São Paulo</h4>
+<p class="meta"><b>19h</b> · R. Vergueiro, 1000, Liberdade</p>
+<p class="meta">Forró CCSP · <a href="https://www.instagram.com/ccspoficial/">@ccspoficial</a></p>
+<div class="row"><span class="tag">Aula 18h–19h</span><span class="tag g">Grátis</span><a class="go" href="/?f=centro-cultural-sao-paulo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Império Espeto Bar</h4>
+<p class="meta"><b>17h</b> · Av. Afonso de Sampaio e Sousa, 3180, Itaquera</p>
+<p class="meta">Quinta Nordestina · <a href="https://www.instagram.com/imperioespetobar/">@imperioespetobar</a></p>
+<div class="row"><span class="tag">Tem aula</span><span class="tag g">Grátis até 20h</span><a class="go" href="/?f=imperio-espeto-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Ladrilho Bar</h4>
+<p class="meta"><b>18h</b> · R. Bento Freitas, 348, República</p>
+<p class="meta">Forró Mundiça</p>
+<div class="row"><a class="go" href="/?f=ladrilho-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Miliduki</h4>
+<p class="meta"><b>18h–00h</b> · Av. Padre Sena Freitas, 125, Parque Artur Alvim</p>
+<p class="meta"><a href="https://www.instagram.com/milidukicasadeforro/">@milidukicasadeforro</a></p>
+<div class="row"><span class="tag">Aula 20h–21h</span><a class="go" href="/?f=miliduki-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article></div><h3>Sexta</h3><div class="grid"><article class="fc"><h4>Canto da Ema</h4>
+<p class="meta"><b>22h–04h30</b> · Av. Brig. Faria Lima, 364, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/cantodaema/">@cantodaema</a></p>
+<div class="row"><span class="tag">Aula 20h30–21h30</span><a class="go" href="/?f=canto-da-ema-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Casa Sincopada</h4>
+<p class="meta"><b>horário a confirmar</b> · Bela Vista</p>
+<p class="meta">Forró · <a href="https://www.instagram.com/casa_sincopada/">@casa_sincopada</a></p>
+<div class="row"><a class="go" href="/?f=casa-sincopada-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://agendadoforrosp.com.br/casas">Citado por Site da Agenda do Forró SP (casas) (sem data)</a></p></article><article class="fc"><h4>Coringa</h4>
+<p class="meta"><b>22h–05h</b> · R. Luís Murat, 370, Pinheiros</p>
+<p class="meta">Forró Cremoso · <a href="https://www.instagram.com/coringa.mada/">@coringa.mada</a></p>
+<div class="row"><a class="go" href="/?f=coringa-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Esquina 360 Bar</h4>
+<p class="meta"><b>19h–23h</b> · Av. Jangadeiro, 780, Interlagos</p>
+
+<div class="row"><a class="go" href="/?f=esquina-360-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 04/12)</a></p></article><article class="fc"><h4>Miliduki</h4>
+<p class="meta"><b>18h–01h</b> · Av. Padre Sena Freitas, 125, Parque Artur Alvim</p>
+<p class="meta"><a href="https://www.instagram.com/milidukicasadeforro/">@milidukicasadeforro</a></p>
+<div class="row"><a class="go" href="/?f=miliduki-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Pulo do Gato</h4>
+<p class="meta"><b>20h</b> · Av. Corifeu de Azevedo Marques, 509, Vila Pirajussara</p>
+<p class="meta">Forró do Gato</p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=pulo-do-gato-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Remelexo</h4>
+<p class="meta"><b>22h–05h</b> · R. Ferreira de Araújo, 1076, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/remelexobrasilorig/">@remelexobrasilorig</a></p>
+<div class="row"><a class="go" href="/?f=remelexo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article><article class="fc"><h4>Sol y Sombra</h4>
+<p class="meta"><b>18h–23h</b> · R. Treze de Maio, 180, Bela Vista</p>
+<p class="meta">DNA – Discos Nordestinos Amplificados</p>
+<div class="row"><span class="tag">Aula 19h–20h</span><a class="go" href="/?f=sol-y-sombra-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 04/12)</a></p></article><article class="fc"><h4>Teatro Oficina</h4>
+<p class="meta"><b>19h</b> · R. Jaceguai, 520, Bela Vista</p>
+<p class="meta">Forrozão de Verão · <a href="https://www.instagram.com/oficinauzynauzona/">@oficinauzynauzona</a></p>
+<div class="row"><a class="go" href="/?f=teatro-oficina-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 04/12)</a></p></article><article class="fc"><h4>Teatroiquè</h4>
+<p class="meta"><b>21h</b> · R. Iquiririm, 110, Vila Indiana</p>
+<p class="meta"><a href="https://www.instagram.com/teatroique/">@teatroique</a></p>
+<div class="row"><a class="go" href="/?f=teatroique-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article></div><h3>Sábado</h3><div class="grid"><article class="fc"><h4>ADPM Falcão Azul</h4>
+<p class="meta"><b>18h</b> · Av. Condessa Elizabeth de Robiano, 500, Belenzinho</p>
+<p class="meta">Portal Samba-Rock ZL · <a href="https://www.instagram.com/adpm_falcaoazul/">@adpm_falcaoazul</a></p>
+<div class="row"><a class="go" href="/?f=adpm-falcao-azul-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article><article class="fc"><h4>Bloco do Beco</h4>
+<p class="meta"><b>20h</b> · R. Bento Barroso Pereira, 2, Jardim Ibirapuera</p>
+<p class="meta">Forró no Escurinho</p>
+<div class="row"><a class="go" href="/?f=bloco-do-beco-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article><article class="fc"><h4>Canto da Ema</h4>
+<p class="meta"><b>22h–04h30</b> · Av. Brig. Faria Lima, 364, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/cantodaema/">@cantodaema</a></p>
+<div class="row"><span class="tag">Aula 20h30–21h30</span><a class="go" href="/?f=canto-da-ema-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Casa de Cultura Tremembé</h4>
+<p class="meta"><b>16h</b> · R. Maria Amália Lopes Azevedo, 190, Tremembé</p>
+<p class="meta"><a href="https://www.instagram.com/ccm.tremembe/">@ccm.tremembe</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=casa-de-cultura-tremembe-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article><article class="fc"><h4>Centro Cultural Butantã</h4>
+<p class="meta"><b>16h–22h</b> · R. Padre Justino, 674, Vila Pirajussara</p>
+<p class="meta">Forró Assanhado · <a href="https://www.instagram.com/centrobut/">@centrobut</a></p>
+<div class="row"><span class="tag">Tem aula</span><a class="go" href="/?f=centro-cultural-butanta-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Coringa</h4>
+<p class="meta"><b>22h–05h</b> · R. Luís Murat, 370, Pinheiros</p>
+<p class="meta">Forró Sapatão · <a href="https://www.instagram.com/coringa.mada/">@coringa.mada</a></p>
+<div class="row"><a class="go" href="/?f=coringa-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 09/12)</a></p></article><article class="fc"><h4>Disco Aperitivo</h4>
+<p class="meta"><b>18h</b> · R. Fernão Dias, 206, Pinheiros</p>
+
+<div class="row"><a class="go" href="/?f=disco-aperitivo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article><article class="fc"><h4>Miliduki</h4>
+<p class="meta"><b>18h–01h</b> · Av. Padre Sena Freitas, 125, Parque Artur Alvim</p>
+<p class="meta"><a href="https://www.instagram.com/milidukicasadeforro/">@milidukicasadeforro</a></p>
+<div class="row"><span class="tag">Aula 20h–21h</span><a class="go" href="/?f=miliduki-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Raipe Music Bar</h4>
+<p class="meta"><b>20h–04h</b> · R. Juan de La Cruz, 245, Jabaquara</p>
+<p class="meta">Eli Fest</p>
+<div class="row"><a class="go" href="/?f=raipe-music-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article><article class="fc"><h4>Remelexo</h4>
+<p class="meta"><b>22h–05h</b> · R. Ferreira de Araújo, 1076, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/remelexobrasilorig/">@remelexobrasilorig</a></p>
+<div class="row"><a class="go" href="/?f=remelexo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article><article class="fc"><h4>Requinte Vinho Bar</h4>
+<p class="meta"><b>15h</b> · Av. Prof. Alfonso Bovero, 560, Sumaré</p>
+<p class="meta"><a href="https://www.instagram.com/requintevinho/">@requintevinho</a></p>
+<div class="row"><a class="go" href="/?f=requinte-vinho-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 05/12)</a></p></article></div><h3>Domingo</h3><div class="grid"><article class="fc"><h4>Amazonas Bar</h4>
+<p class="meta"><b>20h</b> · R. Boturoca, 16, Butantã</p>
+<p class="meta">Forró do Povo</p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=amazonas-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bar Brahma</h4>
+<p class="meta"><b>18h</b> · Av. São João, 677, Centro</p>
+<p class="meta">Forró no Centro · <a href="https://www.instagram.com/barbrahma/">@barbrahma</a></p>
+<div class="row"><a class="go" href="/?f=bar-brahma-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bar do Baixo</h4>
+<p class="meta"><b>18h–02h</b> · R. Girassol, 67, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/bardobaixo/">@bardobaixo</a></p>
+<div class="row"><a class="go" href="/?f=bar-do-baixo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Bar do Lampião</h4>
+<p class="meta"><b>14h</b> · Av. Atlântica, 3811, Interlagos</p>
+<p class="meta"><a href="https://www.instagram.com/bar.dolampiao/">@bar.dolampiao</a></p>
+<div class="row"><a class="go" href="/?f=bar-do-lampiao-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bar Serafim</h4>
+<p class="meta"><b>19h30</b> · Av. Itaquera, 3001, Jardim Maringá</p>
+<p class="meta">Domingo com Forró · <a href="https://www.instagram.com/bar.serafim/">@bar.serafim</a></p>
+<div class="row"><a class="go" href="/?f=bar-serafim-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bigatto</h4>
+<p class="meta"><b>17h</b> · Av. Dr. Luís Arrobas Martins, 172 B, Vila Friburgo</p>
+
+<div class="row"><a class="go" href="/?f=bigatto-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Bronx011</h4>
+<p class="meta"><b>15h–23h</b> · R. Inácio Pereira da Rocha, 359, Pinheiros</p>
+<p class="meta">Forró dus Pretes · <a href="https://www.instagram.com/011bronx/">@011bronx</a></p>
+<div class="row"><span class="tag">Aula 16h</span><span class="tag g">Grátis</span><a class="go" href="/?f=bronx011-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Canto da Ema</h4>
+<p class="meta"><b>19h–00h</b> · Av. Brig. Faria Lima, 364, Pinheiros</p>
+<p class="meta"><a href="https://www.instagram.com/cantodaema/">@cantodaema</a></p>
+<div class="row"><span class="tag">Aula 17h–18h</span><a class="go" href="/?f=canto-da-ema-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Cavepool Skateboards SP</h4>
+<p class="meta"><b>16h–23h</b> · Av. Eliseu de Almeida, 984, Instituto de Previdência</p>
+<p class="meta"><a href="https://www.instagram.com/cavepool/">@cavepool</a></p>
+<div class="row"><a class="go" href="/?f=cavepool-skateboards-sp-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Consenso Bar</h4>
+<p class="meta"><b>20h30</b> · R. Camaragibe, 52, Barra Funda</p>
+<p class="meta"><a href="https://www.instagram.com/barconsenso/">@barconsenso</a></p>
+<div class="row"><a class="go" href="/?f=consenso-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>CTN – Centro de Tradições Nordestinas</h4>
+<p class="meta"><b>13h</b> · R. Jacofer, 615, Limão</p>
+<p class="meta"><a href="https://www.instagram.com/ctnsp/">@ctnsp</a></p>
+<div class="row"><a class="go" href="/?f=ctn-centro-de-tradicoes-nordestinas-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Empório Santa Breja</h4>
+<p class="meta"><b>15h</b> · R. Constantino Maroqui, 117, Vila Inglesa</p>
+
+<div class="row"><a class="go" href="/?f=emporio-santa-breja-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Miliduki</h4>
+<p class="meta"><b>18h–01h</b> · Av. Padre Sena Freitas, 125, Parque Artur Alvim</p>
+<p class="meta"><a href="https://www.instagram.com/milidukicasadeforro/">@milidukicasadeforro</a></p>
+<div class="row"><span class="tag">Aula 20h–21h</span><a class="go" href="/?f=miliduki-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 10/12)</a></p></article><article class="fc"><h4>Mundo Pensante</h4>
+<p class="meta"><b>15h–23h</b> · R. Treze de Maio, 830, Bela Vista</p>
+<p class="meta">Forró do Provolone / Matinê do Manjericão (antecipado R$ 44) · <a href="https://www.instagram.com/mundopensante/">@mundopensante</a></p>
+<div class="row"><span class="tag">Aula 15h</span><a class="go" href="/?f=mundo-pensante-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Pulo do Gato</h4>
+<p class="meta"><b>19h</b> · Av. Corifeu de Azevedo Marques, 509, Vila Pirajussara</p>
+
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=pulo-do-gato-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Remelexo</h4>
+<p class="meta"><b>15h–00h</b> · R. Ferreira de Araújo, 1076, Pinheiros</p>
+<p class="meta">32 anos de Remelexo · <a href="https://www.instagram.com/remelexobrasilorig/">@remelexobrasilorig</a></p>
+<div class="row"><a class="go" href="/?f=remelexo-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 07/12)</a></p></article><article class="fc"><h4>Teatro Mars</h4>
+<p class="meta"><b>16h–23h</b> · R. João Passalaqua, 80, Bela Vista</p>
+<p class="meta">Veneno Purinho, último do ano</p>
+<div class="row"><a class="go" href="/?f=teatro-mars-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Teatroiquè</h4>
+<p class="meta"><b>21h</b> · R. Iquiririm, 110, Vila Indiana</p>
+<p class="meta">Forró Fino Fole (antecipado R$ 50) · <a href="https://www.instagram.com/teatroique/">@teatroique</a></p>
+<div class="row"><a class="go" href="/?f=teatroique-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Titio’s Bar</h4>
+<p class="meta"><b>16h–20h</b> · R. Brg. Galvão, 820, Barra Funda</p>
+<p class="meta">Forró na Laje</p>
+<div class="row"><a class="go" href="/?f=titio-s-bar-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article><article class="fc"><h4>Ziv Gallery</h4>
+<p class="meta"><b>15h–19h</b> · R. Gonçalo Afonso, 119, Beco do Batman</p>
+<p class="meta">Pezinho no Beco · <a href="https://www.instagram.com/zivgallery/">@zivgallery</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=ziv-gallery-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendadoforrosp/">Na Agenda do Forró SP e na @agendadeforro (até 06/12)</a></p></article></div></section>
+
+<section><h2>Escolas e aulas de forró</h2><div class="grid"><article class="fc esc"><h4>Forró do Bom (aula no Vale do Anhangabaú)</h4>
+
+<p class="meta">Vale do Anhangabaú, Centro · <a href="https://www.instagram.com/forrodo.bom/">@forrodo.bom</a></p>
+<ul class="turmas"><li><b>Quinta</b> · 20h · Iniciante</li><li><b>Quinta</b> · 21h · Intermediária</li></ul>
+<p class="meta">Aula avulsa: Grátis, é só chegar</p><p class="meta">Aula gratuita ao ar livre, toda quinta. Confirme no Instagram antes de ir, principalmente em dia de chuva</p>
+<div class="row"><a class="go" href="/?f=forro-do-bom-aula-no-vale-do-anhangabau-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forrodo.bom/">Citada por Reels do @forrodo.bom (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Conceição</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Guamiúma, 11, Vila Guarani</p>
+<ul class="turmas"><li><b>Sem dia fixo</b> · dias e horários a confirmar com a unidade · Rodas por cor de colar, da transparente (começo) à vermelha</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Pé Descalço, escola de forró. Confirme os horários com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-conceicao-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.pedescalco.com.br/">Citada por Site da Pé Descalço (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Ipiranga</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Lino Coutinho, 1927, Ipiranga</p>
+<ul class="turmas"><li><b>Sem dia fixo</b> · dias e horários a confirmar com a unidade · Rodas por cor de colar, da transparente (começo) à vermelha</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Pé Descalço, escola de forró. Confirme os horários com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-ipiranga-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.pedescalco.com.br/">Citada por Site da Pé Descalço (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Paulista</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Gualaxo, 285, Aclimação · <a href="https://www.instagram.com/pd.paulista/">@pd.paulista</a></p>
+<ul class="turmas"><li><b>Sem dia fixo</b> · dias e horários a confirmar com a unidade · Rodas por cor de colar, da transparente (começo) à vermelha</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Pé Descalço, escola de forró. Confirme os horários com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-paulista-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.pedescalco.com.br/">Citada por Site da Pé Descalço (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Pinheiros</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Cunha Gago, 331, Pinheiros</p>
+<ul class="turmas"><li><b>Sem dia fixo</b> · dias e horários a confirmar com a unidade · Rodas por cor de colar, da transparente (começo) à vermelha</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Pé Descalço, escola de forró. Confirme os horários com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-pinheiros-sao-paulo">Ver no mapa</a></div><p class="src"><a href="https://www.pedescalco.com.br/">Citada por Site da Pé Descalço (14/12/2026)</a></p></article></div></section>
+<section class="cta"><h2 style="font-size:20px">Conhece um forró em São Paulo que não está aqui?</h2><p class="meta">Forró, escola ou baile com data: manda pra gente no Instagram que a gente confere e coloca no mapa.</p><p style="margin:6px 0 0"><a class="b" href="https://ig.me/m/forronomapa">Mandar no Instagram</a></p></section>
+<section><h2 style="font-size:20px">Forró perto de São Paulo</h2><div class="cities"><a href="/forro/taboao-da-serra/">Taboão da Serra (SP)</a><a href="/forro/osasco/">Osasco (SP)</a><a href="/forro/santo-andre/">Santo André (SP)</a><a href="/forro/guarulhos/">Guarulhos (SP)</a><a href="/forro/jundiai/">Jundiaí (SP)</a><a href="/forro/sao-jose-dos-campos/">São José dos Campos (SP)</a></div></section>
+</main>
+<footer><p>Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p><p><a href="/forro/">Forró em todas as cidades</a> · <a href="/">Mapa de todos os forrós</a></p></footer>
+<script src="/leaflet/leaflet.js"></script>
+<script>
+{const P=[{"la":-23.49,"lo":-46.6205,"n":"Loirão Bar","s":"loirao-bar-sao-paulo","e":0,"d":""},{"la":-23.556,"lo":-46.688,"n":"Be.cool","s":"be-cool-sao-paulo","e":0,"d":""},{"la":-23.5797,"lo":-46.7478,"n":"Centro Cultural Butantã","s":"centro-cultural-butanta-sao-paulo","e":0,"d":""},{"la":-23.5809,"lo":-46.749,"n":"Pulo do Gato","s":"pulo-do-gato-sao-paulo","e":0,"d":""},{"la":-23.549,"lo":-46.6355,"n":"Casa de Francisca","s":"casa-de-francisca-sao-paulo","e":0,"d":""},{"la":-23.615,"lo":-46.633,"n":"Estação Cozinha Nordestina","s":"estacao-cozinha-nordestina-sao-paulo","e":0,"d":""},{"la":-23.5672,"lo":-46.6893,"n":"Canto da Ema","s":"canto-da-ema-sao-paulo","e":0,"d":""},{"la":-23.5592,"lo":-46.6866,"n":"Coringa","s":"coringa-sao-paulo","e":0,"d":""},{"la":-23.529,"lo":-46.683,"n":"Diquina Bar Pompéia","s":"diquina-bar-pompeia-sao-paulo","e":0,"d":""},{"la":-23.571,"lo":-46.723,"n":"Amazonas Bar","s":"amazonas-bar-sao-paulo","e":0,"d":""},{"la":-23.539,"lo":-46.485,"n":"Miliduki","s":"miliduki-sao-paulo","e":0,"d":""},{"la":-23.499,"lo":-46.46,"n":"Vaca Loca Espeto Bar","s":"vaca-loca-espeto-bar-sao-paulo","e":0,"d":""},{"la":-23.588,"lo":-46.637,"n":"Jai Club","s":"jai-club-sao-paulo","e":0,"d":""},{"la":-23.5528,"lo":-46.6858,"n":"Bronx011","s":"bronx011-sao-paulo","e":0,"d":""},{"la":-23.5544,"lo":-46.6896,"n":"Beco do Baixo","s":"beco-do-baixo-sao-paulo","e":0,"d":""},{"la":-23.5553,"lo":-46.6908,"n":"Bar do Baixo","s":"bar-do-baixo-sao-paulo","e":0,"d":""},{"la":-23.547,"lo":-46.462,"n":"Império Espeto Bar","s":"imperio-espeto-bar-sao-paulo","e":0,"d":""},{"la":-23.571,"lo":-46.641,"n":"Centro Cultural São Paulo","s":"centro-cultural-sao-paulo-sao-paulo","e":0,"d":""},{"la":-23.544,"lo":-46.645,"n":"Ladrilho Bar","s":"ladrilho-bar-sao-paulo","e":0,"d":""},{"la":-23.625,"lo":-46.625,"n":"Adega do Baguinho","s":"adega-do-baguinho-sao-paulo","e":0,"d":""},{"la":-23.564,"lo":-46.695,"n":"Remelexo","s":"remelexo-sao-paulo","e":0,"d":""},{"la":-23.572,"lo":-46.74,"n":"Teatroiquè","s":"teatroique-sao-paulo","e":0,"d":""},{"la":-23.556,"lo":-46.643,"n":"Sol y Sombra","s":"sol-y-sombra-sao-paulo","e":0,"d":""},{"la":-23.5545,"lo":-46.6405,"n":"Teatro Oficina","s":"teatro-oficina-sao-paulo","e":0,"d":""},{"la":-23.69,"lo":-46.69,"n":"Esquina 360 Bar","s":"esquina-360-bar-sao-paulo","e":0,"d":""},{"la":-23.541,"lo":-46.679,"n":"Requinte Vinho Bar","s":"requinte-vinho-bar-sao-paulo","e":0,"d":""},{"la":-23.566,"lo":-46.6925,"n":"Disco Aperitivo","s":"disco-aperitivo-sao-paulo","e":0,"d":""},{"la":-23.528,"lo":-46.59,"n":"ADPM Falcão Azul","s":"adpm-falcao-azul-sao-paulo","e":0,"d":""},{"la":-23.645,"lo":-46.64,"n":"Raipe Music Bar","s":"raipe-music-bar-sao-paulo","e":0,"d":""},{"la":-23.465,"lo":-46.605,"n":"Casa de Cultura Tremembé","s":"casa-de-cultura-tremembe-sao-paulo","e":0,"d":""},{"la":-23.5563,"lo":-46.6884,"n":"Ziv Gallery","s":"ziv-gallery-sao-paulo","e":0,"d":""},{"la":-23.525,"lo":-46.658,"n":"Consenso Bar","s":"consenso-bar-sao-paulo","e":0,"d":""},{"la":-23.584,"lo":-46.733,"n":"Cavepool Skateboards SP","s":"cavepool-skateboards-sp-sao-paulo","e":0,"d":""},{"la":-23.55,"lo":-46.51,"n":"Bar Serafim","s":"bar-serafim-sao-paulo","e":0,"d":""},{"la":-23.5555,"lo":-46.6455,"n":"Teatro Mars","s":"teatro-mars-sao-paulo","e":0,"d":""},{"la":-23.53,"lo":-46.66,"n":"Titio’s Bar","s":"titio-s-bar-sao-paulo","e":0,"d":""},{"la":-23.682,"lo":-46.693,"n":"Bigatto","s":"bigatto-sao-paulo","e":0,"d":""},{"la":-23.667,"lo":-46.697,"n":"Empório Santa Breja","s":"emporio-santa-breja-sao-paulo","e":0,"d":""},{"la":-23.71,"lo":-46.695,"n":"Bar do Lampião","s":"bar-do-lampiao-sao-paulo","e":0,"d":""},{"la":-23.505,"lo":-46.672,"n":"CTN – Centro de Tradições Nordestinas","s":"ctn-centro-de-tradicoes-nordestinas-sao-paulo","e":0,"d":""},{"la":-23.543,"lo":-46.637,"n":"Estúdio Lâmina","s":"estudio-lamina-sao-paulo","e":0,"d":""},{"la":-23.662,"lo":-46.76,"n":"Bloco do Beco","s":"bloco-do-beco-sao-paulo","e":0,"d":""},{"la":-23.542,"lo":-46.64,"n":"Bar Brahma","s":"bar-brahma-sao-paulo","e":0,"d":""},{"la":-23.5602,"lo":-46.6462,"n":"Mundo Pensante","s":"mundo-pensante-sao-paulo","e":0,"d":""},{"la":-23.5402,"lo":-46.6782,"n":"Bar do Nenel","s":"bar-do-nenel-sao-paulo","e":0,"d":""},{"la":-23.533,"lo":-46.677,"n":"Bar Grandes Amigos","s":"bar-grandes-amigos-sao-paulo","e":0,"d":""},{"la":-23.5588,"lo":-46.6452,"n":"Candeia","s":"candeia-sao-paulo","e":0,"d":""},{"la":-23.5435,"lo":-46.6395,"n":"Centro Cultural Olido","s":"centro-cultural-olido-sao-paulo","e":0,"d":""},{"la":-23.495,"lo":-46.443,"n":"Nakka Bar","s":"nakka-bar-sao-paulo","e":0,"d":""},{"la":-23.545,"lo":-46.474,"n":"Camarote Fielzone","s":"camarote-fielzone-sao-paulo","e":0,"d":""},{"la":-23.557,"lo":-46.647,"n":"Casa Sincopada","s":"casa-sincopada-sao-paulo","e":0,"d":""},{"la":-23.525,"lo":-46.703,"n":"Seu Vagem","s":"seu-vagem-sao-paulo","e":0,"d":""},{"la":-23.561,"lo":-46.644,"n":"Sirigoela","s":"sirigoela-sao-paulo","e":0,"d":""},{"la":-23.5455,"lo":-46.637,"n":"Forró do Bom (aula no Vale do Anhangabaú)","s":"forro-do-bom-aula-no-vale-do-anhangabau-sao-paulo","e":1,"d":""},{"la":-23.634,"lo":-46.638,"n":"Pé Descalço Conceição","s":"pe-descalco-conceicao-sao-paulo","e":1,"d":""},{"la":-23.6,"lo":-46.606,"n":"Pé Descalço Ipiranga","s":"pe-descalco-ipiranga-sao-paulo","e":1,"d":""},{"la":-23.57,"lo":-46.633,"n":"Pé Descalço Paulista","s":"pe-descalco-paulista-sao-paulo","e":1,"d":""},{"la":-23.566,"lo":-46.695,"n":"Pé Descalço Pinheiros","s":"pe-descalco-pinheiros-sao-paulo","e":1,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-evd]').forEach(e=>{if(e.dataset.evd<h)e.remove()});const s=document.getElementById('eventos');if(s&&!s.querySelector('[data-evd]'))s.remove();
+document.querySelectorAll('.rec').forEach(e=>{e.hidden=!(h>=e.dataset.de&&h<e.dataset.ate)});
+try{const m=L.map('mini',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span style="display:block;width:14px;height:14px;border-radius:3px;background:#3e7b5a;border:2px solid #fff"></span>',iconSize:[14,14]})}):L.circleMarker([p.la,p.lo],{radius:8,color:'#fff',weight:2,fillColor:p.d?'#f2b632':'#c8582e',fillOpacity:1});
+k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
+if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-23.5655,-46.6481],12)}catch(e){document.getElementById('mini').remove()}}
+</script>
+</body>
+</html>

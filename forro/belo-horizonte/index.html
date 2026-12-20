@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forró em Belo Horizonte (MG) hoje e toda semana | Forró no Mapa</title>
+<meta name="description" content="Onde tem forró em Belo Horizonte: 22 forrós fixos e 10 escolas e aulas. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<link rel="canonical" href="https://forronomapa.com.br/forro/belo-horizonte/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forronomapa.com.br/forro/belo-horizonte/">
+<meta property="og:title" content="Forró em Belo Horizonte (MG) hoje e toda semana | Forró no Mapa">
+<meta property="og:description" content="Onde tem forró em Belo Horizonte: 22 forrós fixos e 10 escolas e aulas. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<meta property="og:image" content="https://forronomapa.com.br/og.png">
+<meta name="theme-color" content="#f6eedb">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Brasil","item":"https://forronomapa.com.br/forro/"},{"@type":"ListItem","position":2,"name":"Minas Gerais","item":"https://forronomapa.com.br/forro/#mg"},{"@type":"ListItem","position":3,"name":"Belo Horizonte","item":"https://forronomapa.com.br/forro/belo-horizonte/"}]}]</script>
+<style>:root{color-scheme:light;--bg:#fdf9f1;--ink:#3b1f0e;--mut:#6b4a33;--red:#c8582e;--red2:#a9461f;--yel:#d9a23b;--line:#ecdfc8;--card:#fffdf7;--leaf:#3e7b5a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}h1,h2,h3,h4{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f6eedb;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:48px;height:48px;flex:none}
+.brand b{display:block;font:700 22px/1.1 Fredoka,sans-serif}.brand small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--red2)}
+.top .map{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#4a2511;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;gap:22px}
+.crumb{font-size:13px;color:var(--mut)}.crumb a{color:var(--mut)}
+h1{font-size:clamp(32px,6vw,48px);color:var(--red)}.lead{margin:8px 0 0;font-size:17px}
+#mini{height:260px;border-radius:16px;border:1.5px solid var(--line);background:#efe7d3}
+h2{font-size:24px}h3{font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+section{display:grid;gap:12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.fc{display:grid;gap:4px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--yel)}
+.fc.ev{box-shadow:4px 4px 0 var(--red)}.fc.esc{box-shadow:4px 4px 0 var(--leaf)}
+.fc h4{font:700 17px/1.25 Inter,sans-serif}.meta{margin:0;font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.when{margin:0;font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.tag{padding:2px 9px;border-radius:999px;font:600 12px Inter,sans-serif;background:#e6efe8;color:#2f5f45}.tag.g{background:#fbeccc;color:#7a5410}
+.go{margin-left:auto;font:600 13px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.src{margin:2px 0 0;font-size:12px;color:#8a6a52}.src a{color:#8a6a52}
+.rec{margin:0;padding:6px 10px;border-radius:10px;background:#fbeccc;color:#7a5410;font-size:13px;font-weight:600}
+.turmas{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}.turmas b{color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}.cities a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.cta{padding:16px;border-radius:14px;border:1.5px dashed #d9c7a3;background:#fffaf0}
+.cta a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(max-width:520px){.top .map{padding:0 12px}.brand small{display:none}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt=""><span><b>Forró no Mapa</b><small>Todo forró do Brasil num só lugar</small></span></a><a class="map" href="/">Abrir o mapa</a></header>
+<main>
+<nav class="crumb" aria-label="Você está em"><a href="/forro/">Brasil</a> › <a href="/forro/#mg">Minas Gerais</a> › Belo Horizonte</nav>
+<div><h1>Forró em Belo Horizonte</h1><p class="lead">22 forrós fixos e 10 escolas e aulas em Belo Horizonte (MG). Tem forró todos os dias da semana. Cada um com dia, horário, endereço e a fonte da informação.</p></div>
+<div id="mini" role="img" aria-label="Mapa dos forrós de Belo Horizonte"></div>
+<section><h2>Forró toda semana</h2><h3>Segunda</h3><div class="grid"><article class="fc"><h4>Forró na Praça (Forno da Saudade)</h4>
+<p class="meta"><b>a partir das 18h</b> · R. Patrocínio, 1, Carlos Prates</p>
+<p class="meta">Forró na praça em frente à pizzaria, toda segunda em dezembro, com DJ e música ao vivo · <a href="https://www.instagram.com/fornodasaudade/">@fornodasaudade</a></p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=forro-na-praca-forno-da-saudade-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/fornodasaudade/">Citado por Instagram do Forno da Saudade (14/12/2026)</a></p></article></div><h3>Terça</h3><div class="grid"><article class="fc"><h4>Forró de Terça</h4>
+<p class="meta"><b>20h</b> · Mascate, Floresta</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=forro-de-terca-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forrozim (Casa Sapucaí)</h4>
+<p class="meta"><b>a partir das 20h</b> · R. Sapucaí, 303, Floresta</p>
+<p class="meta">DJ em vinil, com aula aberta</p>
+<div class="row"><a class="go" href="/?f=forrozim-casa-sapucai-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div><h3>Quarta</h3><div class="grid"><article class="fc"><h4>Forró Central</h4>
+<p class="meta"><b>horário a confirmar</b> · Centro</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=forro-central-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró da Vulp</h4>
+<p class="meta"><b>horário a confirmar</b> · Tupi</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=forro-da-vulp-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró no Santíssimo</h4>
+<p class="meta"><b>21h</b> · Av. Heráclito Mourão de Miranda, 2170, Castelo</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-no-santissimo-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Ponto Nordeste</h4>
+<p class="meta"><b>horário a confirmar</b> · Viaduto Santa Tereza</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=ponto-nordeste-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div><h3>Quinta</h3><div class="grid"><article class="fc"><h4>Forró da Autêntica</h4>
+<p class="meta"><b>horário a confirmar</b> · Santa Efigênia</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-da-autentica-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró Mania 299</h4>
+<p class="meta"><b>horário a confirmar</b> · João Pinheiro</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-mania-299-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró Pesado</h4>
+<p class="meta"><b>horário a confirmar</b> · Santa Tereza</p>
+<p class="meta">Ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-pesado-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Ziriguidum</h4>
+<p class="meta"><b>a partir das 22h</b> · Av. Presidente Carlos Luz, 470, Caiçaras</p>
+<p class="meta">DJ + DJ em vinil</p>
+<div class="row"><a class="go" href="/?f=ziriguidum-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div><h3>Sexta</h3><div class="grid"><article class="fc"><h4>Bole Bole Forró</h4>
+<p class="meta"><b>horário a confirmar</b> · Espaço Y, R. Platina, 1942, Calafate</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=bole-bole-forro-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró da Casa Rosa</h4>
+<p class="meta"><b>horário a confirmar</b> · Bonfim</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-da-casa-rosa-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró do Buritis</h4>
+<p class="meta"><b>horário a confirmar</b> · Buritis</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-do-buritis-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró do Iate (Iate Tênis Clube)</h4>
+<p class="meta"><b>a partir das 22h</b> · Av. Otacílio Negrão de Lima, 1350, Pampulha</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-do-iate-iate-tenis-clube-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró no Distrital</h4>
+<p class="meta"><b>21h</b> · Distrital, R. Opala, 55, Cruzeiro</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=forro-no-distrital-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div><h3>Sábado</h3><div class="grid"><article class="fc"><h4>Baião in Roda</h4>
+<p class="meta"><b>horário a confirmar</b></p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=baiao-in-roda-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró Raiz (mensal)</h4>
+<p class="meta"><b>horário a confirmar</b> · Av. Raja Gabáglia, 4678, Santa Lúcia</p>
+<p class="meta">Ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-raiz-mensal-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Sempre Doce</h4>
+<p class="meta"><b>horário a confirmar</b> · Venda Nova</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=sempre-doce-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Ziriguidum</h4>
+<p class="meta"><b>a partir das 22h</b> · Av. Presidente Carlos Luz, 470, Caiçaras</p>
+<p class="meta">DJ + DJ em vinil</p>
+<div class="row"><a class="go" href="/?f=ziriguidum-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div><h3>Domingo</h3><div class="grid"><article class="fc"><h4>Forró da Joaquina</h4>
+<p class="meta"><b>18h</b> · Lourdes</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-da-joaquina-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró do 104 (CentoeQuatro)</h4>
+<p class="meta"><b>a partir das 20h</b> · Praça Rui Barbosa, 104 (Praça da Estação), Centro</p>
+<p class="meta">DJ + ao vivo</p>
+<div class="row"><a class="go" href="/?f=forro-do-104-centoequatro-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Forró do Jângal</h4>
+<p class="meta"><b>a partir das 16h</b> · R. Outono, 523, Cruzeiro</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=forro-do-jangal-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article><article class="fc"><h4>Sempre Doce</h4>
+<p class="meta"><b>horário a confirmar</b> · Venda Nova</p>
+<p class="meta">DJ</p>
+<div class="row"><a class="go" href="/?f=sempre-doce-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forropesadobh/">No Mapa dos Forrós de BH do Forró Pesado BH (visto em 08/12)</a></p></article></div></section>
+
+<section><h2>Escolas e aulas de forró</h2><div class="grid"><article class="fc esc"><h4>Dance Ddois Escola de Dança</h4>
+
+<p class="meta">R. João do Matos, 182, Serra</p>
+<ul class="turmas"><li><b>Terça</b> · 19h30 às 21h · Iniciante</li></ul>
+<p class="meta">Vagas limitadas, inscrição pelo WhatsApp da escola</p>
+<div class="row"><a class="go" href="/?f=dance-ddois-escola-de-danca-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.salsavida.com/pt/event/brazil/belo-horizonte/beginner-forro-class-at-dance-ddois/">Citada por Salsa Vida (agenda de aulas) (14/12/2026)</a></p></article><article class="fc esc"><h4>Pira Escola de Forró (Casa Sapucaí)</h4>
+
+<p class="meta">R. Sapucaí, 303, Floresta</p>
+<ul class="turmas"><li><b>Terça</b> · antes do Forrozim (baile a partir das 20h) · Iniciante e experiente</li></ul>
+<p class="meta">Aula antes de abrir a pista do Forrozim</p>
+<div class="row"><a class="go" href="/?f=pira-escola-de-forro-casa-sapucai-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://ncnews.com.br/?p=70283">Citada por NC News (28/10/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Central / Savassi</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Grão Mogol, 662, Carmo · <a href="https://www.instagram.com/pdsavassi/">@pdsavassi</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 18h30, 19h30 e 20h30 · 18h30 branca · 19h30 azul · 20h30 preta</li><li><b>Quarta</b> · 18h30, 19h30 e 20h30 · 18h30 branca · 19h30 azul · 20h30 preta</li><li><b>Terça</b> · 18h30, 19h e 20h · 18h30 preta · 19h azul · 20h branca</li><li><b>Quinta</b> · 18h30, 19h e 20h · 18h30 preta · 19h azul · 20h branca</li><li><b>Sábado</b> · 9h30, 10h30 e 11h30 · 9h30 preta · 10h30 azul · 11h30 branca</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Aceita Gympass e TotalPass. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-central-savassi-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdsavassi/">Citada por Instagram da Pé Descalço Savassi (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Barreiro</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">Av. Olinto Meireles, 2383, Milionários · <a href="https://www.instagram.com/pdbarreiro/">@pdbarreiro</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 18h30, 19h30 e 20h30 · 18h30 preta e preta avançada · 19h30 azul iniciante, intermediária e avançada · 20h30 branca, transparente e experimental · 21h30 espaço livre (baile dos alunos)</li><li><b>Quarta</b> · 18h30, 19h30 e 20h30 · 18h30 preta e preta avançada · 19h30 azul iniciante, intermediária e avançada · 20h30 branca, transparente e experimental · 21h30 espaço livre (baile dos alunos)</li><li><b>Sexta</b> · 18h30, 19h30 e 20h30 · 18h30 preta e preta avançada · 19h30 azul iniciante, intermediária e avançada · 20h30 branca, transparente e experimental · 21h30 espaço livre (baile dos alunos)</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">A partir de janeiro também tem rodas na terça e na quinta. A bio e o site dizem Av. Olinto Meireles, 2383, mas posts recentes citam o nº 2627: confirme com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-barreiro-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdbarreiro/">Citada por Instagram da Pé Descalço Barreiro (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Buritis</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Sen. Lima Guimarães, 53, Buritis · <a href="https://www.instagram.com/pdburitis/">@pdburitis</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 20h30 · Aula experimental</li><li><b>Quarta</b> · 20h30 · Aula experimental</li><li><b>Terça</b> · 18h30 · Aula experimental</li><li><b>Quinta</b> · 18h30 · Aula experimental</li><li><b>Sexta</b> · 19h30 · Aula experimental</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Horários das aulas experimentais. Tire dúvidas pelo direct da unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-buritis-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdburitis/">Citada por Instagram da Pé Descalço Buritis (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Castelo</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">Av. Pres. Tancredo Neves, 2120, Castelo · <a href="https://www.instagram.com/pdcastelo/">@pdcastelo</a></p>
+<ul class="turmas"><li><b>Terça</b> · 18h30, 19h30 e 20h30 · 18h30 preta · 19h30 azul · 20h30 branca, transparente e experimental · 21h30 espaço livre (baile dos alunos)</li><li><b>Quinta</b> · 18h30, 19h30 e 20h30 · 18h30 preta · 19h30 azul · 20h30 branca, transparente e experimental · 21h30 espaço livre (baile dos alunos)</li><li><b>Sábado</b> · 14h, 15h e 16h · 14h preta · 15h azul · 16h branca, transparente e experimental · 17h espaço livre (baile dos alunos)</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Depois das rodas tem espaço livre: um baile só para os alunos, de 40 minutos a 1 hora. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-castelo-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdcastelo/">Citada por Instagram da Pé Descalço Castelo (10/11/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Cidade Jardim</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Conde de Linhares, 1089, Cidade Jardim · <a href="https://www.instagram.com/pdjardim/">@pdjardim</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 18h, 19h e 20h · 18h preta iniciante e avançada · 19h azul iniciante, intermediária e avançada · 20h branca, transparente e experimental · 21h espaço livre (baile dos alunos)</li><li><b>Quarta</b> · 18h, 19h e 20h · 18h preta iniciante e avançada · 19h azul iniciante, intermediária e avançada · 20h branca, transparente e experimental · 21h espaço livre (baile dos alunos)</li><li><b>Sexta</b> · 18h, 19h e 20h · 18h branca, transparente e experimental · 19h preta iniciante e avançada · 20h azul iniciante, intermediária e avançada · 21h espaço livre (baile dos alunos)</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Agende a aula experimental gratuita pelo link da bio. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-cidade-jardim-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdjardim/">Citada por Instagram da Pé Descalço Cidade Jardim (07/07/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Cidade Nova</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Pitt, 123, União · <a href="https://www.instagram.com/pdcidadenova/">@pdcidadenova</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 18h, 19h e 20h · 18h branca, transparente e experimental · 19h preta iniciante e preta avançada · 20h azul iniciante, intermediária e avançada</li><li><b>Quarta</b> · 18h, 19h e 20h · 18h branca, transparente e experimental · 19h preta iniciante e preta avançada · 20h azul iniciante, intermediária e avançada</li><li><b>Terça</b> · 18h, 19h e 20h · 18h preta iniciante e preta avançada · 19h azul iniciante, intermediária e avançada · 20h branca, transparente e experimental</li><li><b>Quinta</b> · 18h, 19h e 20h · 18h preta iniciante e preta avançada · 19h azul iniciante, intermediária e avançada · 20h branca, transparente e experimental</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Espaço livre das 21h às 22h: depois das rodas, um baile só para os alunos. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-cidade-nova-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdcidadenova/">Citada por Instagram da Pé Descalço Cidade Nova (07/07/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Pampulha</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">Av. Abrahão Caram, 350, São José · <a href="https://www.instagram.com/pdpampulha/">@pdpampulha</a></p>
+<ul class="turmas"><li><b>Segunda</b> · 18h30, 19h30 e 20h30 · 18h30 preta · 19h30 azul · 20h30 branca e experimental</li><li><b>Quinta</b> · 18h30, 19h30 e 20h30 · 18h30 preta · 19h30 azul · 20h30 branca e experimental</li><li><b>Quarta</b> · 18h30, 19h30 e 20h30 · 18h30 branca e experimental · 19h30 azul · 20h30 preta</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">A bio confirma as aulas experimentais (seg. e qui. às 20h30, qua. às 18h30); os outros horários são do destaque Horários. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-pampulha-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdpampulha/">Citada por Instagram da Pé Descalço Pampulha (14/12/2026)</a></p></article><article class="fc esc"><h4>Pé Descalço Venda Nova</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. João Ferreira da Silva, 1900, Paraúna · <a href="https://www.instagram.com/pdvendanova/">@pdvendanova</a></p>
+<ul class="turmas"><li><b>Terça</b> · 19h, 20h e 21h · 19h preta iniciante e avançada · 20h azul BB, intermediária e avançada · 21h aula experimental, branca e transparente · 22h espaço livre (baile dos alunos)</li><li><b>Quinta</b> · 19h, 20h e 21h · 19h preta iniciante e avançada · 20h aula experimental, branca e transparente · 21h azul BB, intermediária e avançada · 22h espaço livre (baile dos alunos)</li><li><b>Sábado</b> · 9h, 10h e 11h · 9h preta iniciante e avançada · 10h azul BB, intermediária e avançada · 11h aula experimental, branca e transparente · 12h espaço livre (baile dos alunos)</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Aula experimental gratuita: terça às 21h, quinta às 20h e sábado às 11h. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-venda-nova-belo-horizonte">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/pdvendanova/">Citada por Instagram da Pé Descalço Venda Nova (14/12/2026)</a></p></article></div></section>
+<section class="cta"><h2 style="font-size:20px">Conhece um forró em Belo Horizonte que não está aqui?</h2><p class="meta">Forró, escola ou baile com data: manda pra gente no Instagram que a gente confere e coloca no mapa.</p><p style="margin:6px 0 0"><a class="b" href="https://ig.me/m/forronomapa">Mandar no Instagram</a></p></section>
+<section><h2 style="font-size:20px">Forró perto de Belo Horizonte</h2><div class="cities"><a href="/forro/contagem/">Contagem (MG)</a><a href="/forro/sete-lagoas/">Sete Lagoas (MG)</a><a href="/forro/ouro-preto/">Ouro Preto (MG)</a><a href="/forro/divinopolis/">Divinópolis (MG)</a><a href="/forro/conceicao-do-mato-dentro/">Conceição do Mato Dentro (MG)</a><a href="/forro/ponte-nova/">Ponte Nova (MG)</a></div></section>
+</main>
+<footer><p>Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p><p><a href="/forro/">Forró em todas as cidades</a> · <a href="/">Mapa de todos os forrós</a></p></footer>
+<script src="/leaflet/leaflet.js"></script>
+<script>
+{const P=[{"la":-19.9145,"lo":-43.9305,"n":"Forrozim (Casa Sapucaí)","s":"forrozim-casa-sapucai-belo-horizonte","e":0,"d":""},{"la":-19.917,"lo":-43.9282,"n":"Forró de Terça","s":"forro-de-terca-belo-horizonte","e":0,"d":""},{"la":-19.9158,"lo":-43.9345,"n":"Ponto Nordeste","s":"ponto-nordeste-belo-horizonte","e":0,"d":""},{"la":-19.825,"lo":-43.926,"n":"Forró da Vulp","s":"forro-da-vulp-belo-horizonte","e":0,"d":""},{"la":-19.9212,"lo":-43.9395,"n":"Forró Central","s":"forro-central-belo-horizonte","e":0,"d":""},{"la":-19.882,"lo":-43.997,"n":"Forró no Santíssimo","s":"forro-no-santissimo-belo-horizonte","e":0,"d":""},{"la":-19.916,"lo":-43.917,"n":"Forró Pesado","s":"forro-pesado-belo-horizonte","e":0,"d":""},{"la":-19.897,"lo":-43.97,"n":"Ziriguidum","s":"ziriguidum-belo-horizonte","e":0,"d":""},{"la":-19.938,"lo":-44.001,"n":"Forró Mania 299","s":"forro-mania-299-belo-horizonte","e":0,"d":""},{"la":-19.923,"lo":-43.923,"n":"Forró da Autêntica","s":"forro-da-autentica-belo-horizonte","e":0,"d":""},{"la":-19.853,"lo":-43.974,"n":"Forró do Iate (Iate Tênis Clube)","s":"forro-do-iate-iate-tenis-clube-belo-horizonte","e":0,"d":""},{"la":-19.902,"lo":-43.95,"n":"Forró da Casa Rosa","s":"forro-da-casa-rosa-belo-horizonte","e":0,"d":""},{"la":-19.975,"lo":-43.968,"n":"Forró do Buritis","s":"forro-do-buritis-belo-horizonte","e":0,"d":""},{"la":-19.923,"lo":-43.976,"n":"Bole Bole Forró","s":"bole-bole-forro-belo-horizonte","e":0,"d":""},{"la":-19.942,"lo":-43.93,"n":"Forró no Distrital","s":"forro-no-distrital-belo-horizonte","e":0,"d":""},{"la":-19.816,"lo":-43.958,"n":"Sempre Doce","s":"sempre-doce-belo-horizonte","e":0,"d":""},{"la":-19.962,"lo":-43.945,"n":"Forró Raiz (mensal)","s":"forro-raiz-mensal-belo-horizonte","e":0,"d":""},{"la":-19.946,"lo":-43.9345,"n":"Forró do Jângal","s":"forro-do-jangal-belo-horizonte","e":0,"d":""},{"la":-19.9182,"lo":-43.9372,"n":"Forró do 104 (CentoeQuatro)","s":"forro-do-104-centoequatro-belo-horizonte","e":0,"d":""},{"la":-19.93,"lo":-43.945,"n":"Forró da Joaquina","s":"forro-da-joaquina-belo-horizonte","e":0,"d":""},{"la":-19.908,"lo":-43.956,"n":"Forró na Praça (Forno da Saudade)","s":"forro-na-praca-forno-da-saudade-belo-horizonte","e":0,"d":""},{"la":-19.9375,"lo":-43.923,"n":"Dance Ddois Escola de Dança","s":"dance-ddois-escola-de-danca-belo-horizonte","e":1,"d":""},{"la":-19.9145,"lo":-43.9305,"n":"Pira Escola de Forró (Casa Sapucaí)","s":"pira-escola-de-forro-casa-sapucai-belo-horizonte","e":1,"d":""},{"la":-19.9455,"lo":-43.938,"n":"Pé Descalço Central / Savassi","s":"pe-descalco-central-savassi-belo-horizonte","e":1,"d":""},{"la":-19.977,"lo":-44,"n":"Pé Descalço Barreiro","s":"pe-descalco-barreiro-belo-horizonte","e":1,"d":""},{"la":-19.972,"lo":-43.969,"n":"Pé Descalço Buritis","s":"pe-descalco-buritis-belo-horizonte","e":1,"d":""},{"la":-19.887,"lo":-43.998,"n":"Pé Descalço Castelo","s":"pe-descalco-castelo-belo-horizonte","e":1,"d":""},{"la":-19.948,"lo":-43.95,"n":"Pé Descalço Cidade Jardim","s":"pe-descalco-cidade-jardim-belo-horizonte","e":1,"d":""},{"la":-19.878,"lo":-43.925,"n":"Pé Descalço Cidade Nova","s":"pe-descalco-cidade-nova-belo-horizonte","e":1,"d":""},{"la":-19.865,"lo":-43.97,"n":"Pé Descalço Pampulha","s":"pe-descalco-pampulha-belo-horizonte","e":1,"d":""},{"la":-19.81,"lo":-43.96,"n":"Pé Descalço Venda Nova","s":"pe-descalco-venda-nova-belo-horizonte","e":1,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-evd]').forEach(e=>{if(e.dataset.evd<h)e.remove()});const s=document.getElementById('eventos');if(s&&!s.querySelector('[data-evd]'))s.remove();
+document.querySelectorAll('.rec').forEach(e=>{e.hidden=!(h>=e.dataset.de&&h<e.dataset.ate)});
+try{const m=L.map('mini',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span style="display:block;width:14px;height:14px;border-radius:3px;background:#3e7b5a;border:2px solid #fff"></span>',iconSize:[14,14]})}):L.circleMarker([p.la,p.lo],{radius:8,color:'#fff',weight:2,fillColor:p.d?'#f2b632':'#c8582e',fillOpacity:1});
+k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
+if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-19.9116,-43.9517],12)}catch(e){document.getElementById('mini').remove()}}
+</script>
+</body>
+</html>

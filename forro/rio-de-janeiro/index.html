@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forró em Rio de Janeiro (RJ) hoje e toda semana | Forró no Mapa</title>
+<meta name="description" content="Onde tem forró em Rio de Janeiro: 28 forrós fixos e 1 escola e aula. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<link rel="canonical" href="https://forronomapa.com.br/forro/rio-de-janeiro/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forronomapa.com.br/forro/rio-de-janeiro/">
+<meta property="og:title" content="Forró em Rio de Janeiro (RJ) hoje e toda semana | Forró no Mapa">
+<meta property="og:description" content="Onde tem forró em Rio de Janeiro: 28 forrós fixos e 1 escola e aula. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<meta property="og:image" content="https://forronomapa.com.br/og.png">
+<meta name="theme-color" content="#f6eedb">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Brasil","item":"https://forronomapa.com.br/forro/"},{"@type":"ListItem","position":2,"name":"Rio de Janeiro","item":"https://forronomapa.com.br/forro/#rj"},{"@type":"ListItem","position":3,"name":"Rio de Janeiro","item":"https://forronomapa.com.br/forro/rio-de-janeiro/"}]}]</script>
+<style>:root{color-scheme:light;--bg:#fdf9f1;--ink:#3b1f0e;--mut:#6b4a33;--red:#c8582e;--red2:#a9461f;--yel:#d9a23b;--line:#ecdfc8;--card:#fffdf7;--leaf:#3e7b5a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}h1,h2,h3,h4{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f6eedb;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:48px;height:48px;flex:none}
+.brand b{display:block;font:700 22px/1.1 Fredoka,sans-serif}.brand small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--red2)}
+.top .map{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#4a2511;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;gap:22px}
+.crumb{font-size:13px;color:var(--mut)}.crumb a{color:var(--mut)}
+h1{font-size:clamp(32px,6vw,48px);color:var(--red)}.lead{margin:8px 0 0;font-size:17px}
+#mini{height:260px;border-radius:16px;border:1.5px solid var(--line);background:#efe7d3}
+h2{font-size:24px}h3{font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+section{display:grid;gap:12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.fc{display:grid;gap:4px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--yel)}
+.fc.ev{box-shadow:4px 4px 0 var(--red)}.fc.esc{box-shadow:4px 4px 0 var(--leaf)}
+.fc h4{font:700 17px/1.25 Inter,sans-serif}.meta{margin:0;font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.when{margin:0;font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.tag{padding:2px 9px;border-radius:999px;font:600 12px Inter,sans-serif;background:#e6efe8;color:#2f5f45}.tag.g{background:#fbeccc;color:#7a5410}
+.go{margin-left:auto;font:600 13px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.src{margin:2px 0 0;font-size:12px;color:#8a6a52}.src a{color:#8a6a52}
+.rec{margin:0;padding:6px 10px;border-radius:10px;background:#fbeccc;color:#7a5410;font-size:13px;font-weight:600}
+.turmas{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}.turmas b{color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}.cities a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.cta{padding:16px;border-radius:14px;border:1.5px dashed #d9c7a3;background:#fffaf0}
+.cta a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(max-width:520px){.top .map{padding:0 12px}.brand small{display:none}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt=""><span><b>Forró no Mapa</b><small>Todo forró do Brasil num só lugar</small></span></a><a class="map" href="/">Abrir o mapa</a></header>
+<main>
+<nav class="crumb" aria-label="Você está em"><a href="/forro/">Brasil</a> › <a href="/forro/#rj">Rio de Janeiro</a> › Rio de Janeiro</nav>
+<div><h1>Forró em Rio de Janeiro</h1><p class="lead">28 forrós fixos e 1 escola e aula em Rio de Janeiro (RJ). Tem forró todos os dias da semana. Cada um com dia, horário, endereço e a fonte da informação.</p></div>
+<div id="mini" role="img" aria-label="Mapa dos forrós de Rio de Janeiro"></div>
+<section><h2>Forró toda semana</h2><h3>Segunda</h3><div class="grid"><article class="fc"><h4>Cozinha da Lapa</h4>
+<p class="meta"><b>19h</b> · R. do Rezende, 76, Lapa</p>
+<p class="meta">Forró do Mimoso</p>
+<div class="row"><a class="go" href="/?f=cozinha-da-lapa-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (07/12/2026)</a></p></article><article class="fc"><h4>Hops Rio</h4>
+<p class="meta"><b>19h</b> · Arco do Teles, 20, Centro</p>
+<p class="meta">Forró no Hops Rio</p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=hops-rio-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (07/12/2026)</a></p></article><article class="fc"><h4>Sardinha Bar</h4>
+<p class="meta"><b>18h</b> · Estr. do Itararé, 156 C, Ramos</p>
+<p class="meta">Segunda Sem Lei com Respeito</p>
+<div class="row"><span class="tag g">Grátis</span><a class="go" href="/?f=sardinha-bar-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (07/12/2026)</a></p></article></div><h3>Terça</h3><div class="grid"><article class="fc"><h4>Severyna Laranjeiras</h4>
+<p class="meta"><b>19h30</b> · R. Ipiranga, 54, Laranjeiras</p>
+<p class="meta">O Xaxadinho (R$ 30)</p>
+<div class="row"><a class="go" href="/?f=severyna-laranjeiras-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (08/12/2026)</a></p></article><article class="fc"><h4>Vuvu Bar</h4>
+<p class="meta"><b>20h–00h</b> · R. Sorocaba, 601, Botafogo</p>
+<p class="meta">Forró do Vuvu (R$ 15, antecipado R$ 12)</p>
+<div class="row"><a class="go" href="/?f=vuvu-bar-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (08/12/2026)</a></p></article></div><h3>Quarta</h3><div class="grid"><article class="fc"><h4>Estação Botafogo</h4>
+<p class="meta"><b>19h</b> · R. Fernandes Guimarães, 95, Botafogo</p>
+<p class="meta">Taís Lara canta Rainhas do Forró</p>
+<div class="row"><a class="go" href="/?f=estacao-botafogo-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (09/12/2026)</a></p></article><article class="fc"><h4>Forró do Pôr do Sol (Quiosque Rayz)</h4>
+<p class="meta"><b>18h</b> · Praia do Leme, Posto 1</p>
+<p class="meta">Forró do Pôr do Sol (R$ 20, antecipado R$ 15; não rola com chuva)</p>
+<div class="row"><a class="go" href="/?f=forro-do-por-do-sol-quiosque-rayz-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (09/12/2026)</a></p></article><article class="fc"><h4>Manga Rosa</h4>
+<p class="meta"><b>21h</b> · Av. Oliveira Belo, 1254, Vila da Penha</p>
+<p class="meta">Forró da Norte</p>
+<div class="row"><a class="go" href="/?f=manga-rosa-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (09/12/2026)</a></p></article><article class="fc"><h4>Mov</h4>
+<p class="meta"><b>20h</b> · Av. Mem de Sá, 215, Lapa</p>
+<p class="meta">Forró Baião Carioca</p>
+<div class="row"><span class="tag">Colaborativo</span><a class="go" href="/?f=mov-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (09/12/2026)</a></p></article></div><h3>Quinta</h3><div class="grid"><article class="fc"><h4>Bar da Fatinha</h4>
+<p class="meta"><b>20h</b> · R. Áurea, 02, Santa Teresa</p>
+<p class="meta">Forró do Chefe</p>
+<div class="row"><a class="go" href="/?f=bar-da-fatinha-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (10/12/2026)</a></p></article><article class="fc"><h4>Glorioso Cultural</h4>
+<p class="meta"><b>18h</b> · R. do Catete, 97</p>
+<p class="meta">Baile do Forró de Pife (R$ 35)</p>
+<div class="row"><a class="go" href="/?f=glorioso-cultural-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (10/12/2026)</a></p></article><article class="fc"><h4>Rua da Lapa, 28</h4>
+<p class="meta"><b>21h</b> · R. da Lapa, 28</p>
+<p class="meta">Quinta Nordestina, DJs</p>
+<div class="row"><a class="go" href="/?f=rua-da-lapa-28-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (10/12/2026)</a></p></article></div><h3>Sexta</h3><div class="grid"><article class="fc"><h4>Baixo Gigóia</h4>
+<p class="meta"><b>19h</b> · Ilha da Gigóia</p>
+<p class="meta">Forró ao vivo</p>
+<div class="row"><a class="go" href="/?f=baixo-gigoia-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Clube dos Democráticos</h4>
+<p class="meta"><b>20h</b> · R. Riachuelo, 91, Lapa</p>
+<p class="meta">Forró do Demo (R$ 40, antecipado R$ 35), com aulão</p>
+<div class="row"><span class="tag">Tem aula</span><a class="go" href="/?f=clube-dos-democraticos-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Encontro Street</h4>
+<p class="meta"><b>19h</b> · R. Alm. Heleno Nunes, 46, Recreio</p>
+<p class="meta">Forró do Barba (R$ 15)</p>
+<div class="row"><a class="go" href="/?f=encontro-street-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Escola Carioca de Dança</h4>
+<p class="meta"><b>20h</b> · R. Barão de Mesquita, 438, Tijuca</p>
+<p class="meta">Forró na Chinela (R$ 40)</p>
+<div class="row"><a class="go" href="/?f=escola-carioca-de-danca-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Feira de São Cristóvão</h4>
+<p class="meta"><b>19h</b> · Palco Catolé da Rocha, São Cristóvão</p>
+<p class="meta">Forró ao vivo</p>
+<div class="row"><a class="go" href="/?f=feira-de-sao-cristovao-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Forró da Glória</h4>
+<p class="meta"><b>19h30</b> · R. Santo Amaro, 110, Glória</p>
+<p class="meta">Forró da Glória (R$ 30)</p>
+<div class="row"><a class="go" href="/?f=forro-da-gloria-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Forró da Praça</h4>
+<p class="meta"><b>18h</b> · Praça São Salvador, Laranjeiras</p>
+<p class="meta">Forró da Praça (não rola com chuva)</p>
+<div class="row"><span class="tag">Colaborativo</span><a class="go" href="/?f=forro-da-praca-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article><article class="fc"><h4>Long Board Paradise</h4>
+<p class="meta"><b>20h</b> · R. Paulo Tapajós, 632, Recreio</p>
+<p class="meta">Forró Pedra Branca</p>
+<div class="row"><a class="go" href="/?f=long-board-paradise-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (04/12/2026)</a></p></article></div><h3>Sábado</h3><div class="grid"><article class="fc"><h4>Baixo Copa</h4>
+<p class="meta"><b>20h</b> · R. Aires Saldanha, 13d, Copacabana</p>
+<p class="meta">Forró de Roda (couvert R$ 15)</p>
+<div class="row"><a class="go" href="/?f=baixo-copa-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Clube dos Democráticos</h4>
+<p class="meta"><b>21h</b> · R. Riachuelo, 91, Lapa</p>
+<p class="meta">Baile do Forró no Rio (R$ 50, antecipado R$ 40)</p>
+<div class="row"><a class="go" href="/?f=clube-dos-democraticos-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Edifício Turing</h4>
+<p class="meta"><b>22h</b> · Praça Mauá, Centro</p>
+<p class="meta">Noite de Forró à Beira-Mar</p>
+<div class="row"><a class="go" href="/?f=edificio-turing-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Forró de Pifé Descalço (Espaço Rampa)</h4>
+<p class="meta"><b>18h</b> · R. Sá Ferreira, 202, Copacabana</p>
+<p class="meta">Forró de Pifé Descalço (R$ 50)</p>
+<div class="row"><a class="go" href="/?f=forro-de-pife-descalco-espaco-rampa-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Jaime Arôxa Tijuca</h4>
+<p class="meta"><b>19h</b> · R. Alm. Cochrane, 162, Tijuca</p>
+<p class="meta">Forró Malagueta (R$ 45)</p>
+<div class="row"><a class="go" href="/?f=jaime-aroxa-tijuca-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (05/12/2026)</a></p></article><article class="fc"><h4>Rua da Lapa, 28</h4>
+<p class="meta"><b>21h</b> · R. da Lapa, 28</p>
+<p class="meta">Baile Sou Rio, DJs</p>
+<div class="row"><a class="go" href="/?f=rua-da-lapa-28-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (10/12/2026)</a></p></article><article class="fc"><h4>Samba dos Guimarães</h4>
+<p class="meta"><b>19h</b> · R. Alm. Alexandrino, 501, Santa Teresa</p>
+<p class="meta">Samba e trio de forró</p>
+<div class="row"><a class="go" href="/?f=samba-dos-guimaraes-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://forrozinho.com.br/pt/bailes/rio-de-janeiro">Citado por Forrozinho (bailes fixos) (11/12/2026)</a></p></article></div><h3>Domingo</h3><div class="grid"><article class="fc"><h4>Céu Beach Club</h4>
+<p class="meta"><b>17h</b> · Estr. Roberto Burle Marx, 9348, Barra de Guaratiba</p>
+<p class="meta">Forró do Céu</p>
+<div class="row"><a class="go" href="/?f=ceu-beach-club-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (06/12/2026)</a></p></article><article class="fc"><h4>Estação Botafogo</h4>
+<p class="meta"><b>19h</b> · R. Fernandes Guimarães, 95, Botafogo</p>
+<p class="meta">Taís Lara (R$ 13)</p>
+<div class="row"><a class="go" href="/?f=estacao-botafogo-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (09/12/2026)</a></p></article><article class="fc"><h4>Forró da Eliza Rosa (Mocamba Livre)</h4>
+<p class="meta"><b>12h</b> · Gamboa</p>
+<p class="meta">Forró da Eliza Rosa</p>
+<div class="row"><span class="tag">Colaborativo</span><a class="go" href="/?f=forro-da-eliza-rosa-mocamba-livre-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://forrozinho.com.br/pt/bailes/rio-de-janeiro">Citado por Forrozinho (bailes fixos) (11/12/2026)</a></p></article><article class="fc"><h4>Glorioso Cultural</h4>
+<p class="meta"><b>18h</b> · R. do Catete, 97</p>
+<p class="meta">Forró de Domingo, 100% vinil (R$ 40/50, antecipado R$ 35)</p>
+<div class="row"><span class="tag">Aula 18h30 (aulão)</span><a class="go" href="/?f=glorioso-cultural-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (10/12/2026)</a></p></article><article class="fc"><h4>TLT</h4>
+<p class="meta"><b>20h</b> · R. Visconde de Silva, 14, Botafogo</p>
+<p class="meta">Dominguinho Bem Forrado</p>
+<div class="row"><a class="go" href="/?f=tlt-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/agendaforronorio/">Citado por Agenda do @agendaforronorio (06/12/2026)</a></p></article></div></section>
+
+<section><h2>Escolas e aulas de forró</h2><div class="grid"><article class="fc esc"><h4>Pé Descalço Rio de Janeiro</h4>
+<p class="rec" data-de="2026-12-20" data-ate="2027-01-11" hidden>Em recesso de fim de ano. As aulas voltam na segunda semana de janeiro (a partir de 11/01): confirme com a unidade.</p>
+<p class="meta">R. Primeiro de Março, 24, Centro</p>
+<ul class="turmas"><li><b>Sem dia fixo</b> · dias e horários a confirmar com a unidade · Rodas por cor de colar, da transparente (começo) à vermelha</li></ul>
+<p class="meta">Aula experimental: sim</p><p class="meta">Pé Descalço, escola de forró. Confirme os horários com a unidade. Os níveis se diferem pela cor do colar, do começo ao avançado: transparente, branca, azul (iniciante, intermediária e avançada), preta, preta avançada e vermelha. Quem nunca dançou começa na transparente ou na aula experimental</p>
+<div class="row"><a class="go" href="/?f=pe-descalco-rio-de-janeiro-rio-de-janeiro">Ver no mapa</a></div><p class="src"><a href="https://www.pedescalco.com.br/">Citada por Site da Pé Descalço (14/12/2026)</a></p></article></div></section>
+<section class="cta"><h2 style="font-size:20px">Conhece um forró em Rio de Janeiro que não está aqui?</h2><p class="meta">Forró, escola ou baile com data: manda pra gente no Instagram que a gente confere e coloca no mapa.</p><p style="margin:6px 0 0"><a class="b" href="https://ig.me/m/forronomapa">Mandar no Instagram</a></p></section>
+<section><h2 style="font-size:20px">Forró perto de Rio de Janeiro</h2><div class="cities"><a href="/forro/niteroi/">Niterói (RJ)</a><a href="/forro/duque-de-caxias/">Duque de Caxias (RJ)</a><a href="/forro/marica/">Maricá (RJ)</a><a href="/forro/teresopolis/">Teresópolis (RJ)</a><a href="/forro/angra-dos-reis/">Angra dos Reis (RJ)</a><a href="/forro/arraial-do-cabo/">Arraial do Cabo (RJ)</a></div></section>
+</main>
+<footer><p>Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p><p><a href="/forro/">Forró em todas as cidades</a> · <a href="/">Mapa de todos os forrós</a></p></footer>
+<script src="/leaflet/leaflet.js"></script>
+<script>
+{const P=[{"la":-22.9235,"lo":-43.1765,"n":"Glorioso Cultural","s":"glorioso-cultural-rio-de-janeiro","e":0,"d":""},{"la":-22.913,"lo":-43.184,"n":"Clube dos Democráticos","s":"clube-dos-democraticos-rio-de-janeiro","e":0,"d":""},{"la":-22.9135,"lo":-43.18,"n":"Rua da Lapa, 28","s":"rua-da-lapa-28-rio-de-janeiro","e":0,"d":""},{"la":-22.9118,"lo":-43.1862,"n":"Cozinha da Lapa","s":"cozinha-da-lapa-rio-de-janeiro","e":0,"d":""},{"la":-22.9108,"lo":-43.1852,"n":"Mov","s":"mov-rio-de-janeiro","e":0,"d":""},{"la":-23.018,"lo":-43.47,"n":"Encontro Street","s":"encontro-street-rio-de-janeiro","e":0,"d":""},{"la":-23.015,"lo":-43.46,"n":"Long Board Paradise","s":"long-board-paradise-rio-de-janeiro","e":0,"d":""},{"la":-22.933,"lo":-43.183,"n":"Forró da Praça","s":"forro-da-praca-rio-de-janeiro","e":0,"d":""},{"la":-22.9318,"lo":-43.1812,"n":"Severyna Laranjeiras","s":"severyna-laranjeiras-rio-de-janeiro","e":0,"d":""},{"la":-22.92,"lo":-43.178,"n":"Forró da Glória","s":"forro-da-gloria-rio-de-janeiro","e":0,"d":""},{"la":-22.899,"lo":-43.223,"n":"Feira de São Cristóvão","s":"feira-de-sao-cristovao-rio-de-janeiro","e":0,"d":""},{"la":-23.005,"lo":-43.305,"n":"Baixo Gigóia","s":"baixo-gigoia-rio-de-janeiro","e":0,"d":""},{"la":-22.929,"lo":-43.24,"n":"Escola Carioca de Dança","s":"escola-carioca-de-danca-rio-de-janeiro","e":0,"d":""},{"la":-22.923,"lo":-43.229,"n":"Jaime Arôxa Tijuca","s":"jaime-aroxa-tijuca-rio-de-janeiro","e":0,"d":""},{"la":-22.983,"lo":-43.19,"n":"Forró de Pifé Descalço (Espaço Rampa)","s":"forro-de-pife-descalco-espaco-rampa-rio-de-janeiro","e":0,"d":""},{"la":-22.976,"lo":-43.183,"n":"Baixo Copa","s":"baixo-copa-rio-de-janeiro","e":0,"d":""},{"la":-22.897,"lo":-43.181,"n":"Edifício Turing","s":"edificio-turing-rio-de-janeiro","e":0,"d":""},{"la":-22.903,"lo":-43.174,"n":"Hops Rio","s":"hops-rio-rio-de-janeiro","e":0,"d":""},{"la":-22.956,"lo":-43.192,"n":"TLT","s":"tlt-rio-de-janeiro","e":0,"d":""},{"la":-22.95,"lo":-43.185,"n":"Estação Botafogo","s":"estacao-botafogo-rio-de-janeiro","e":0,"d":""},{"la":-22.953,"lo":-43.19,"n":"Vuvu Bar","s":"vuvu-bar-rio-de-janeiro","e":0,"d":""},{"la":-23.062,"lo":-43.56,"n":"Céu Beach Club","s":"ceu-beach-club-rio-de-janeiro","e":0,"d":""},{"la":-22.855,"lo":-43.256,"n":"Sardinha Bar","s":"sardinha-bar-rio-de-janeiro","e":0,"d":""},{"la":-22.964,"lo":-43.168,"n":"Forró do Pôr do Sol (Quiosque Rayz)","s":"forro-do-por-do-sol-quiosque-rayz-rio-de-janeiro","e":0,"d":""},{"la":-22.84,"lo":-43.31,"n":"Manga Rosa","s":"manga-rosa-rio-de-janeiro","e":0,"d":""},{"la":-22.918,"lo":-43.188,"n":"Bar da Fatinha","s":"bar-da-fatinha-rio-de-janeiro","e":0,"d":""},{"la":-22.92,"lo":-43.19,"n":"Samba dos Guimarães","s":"samba-dos-guimaraes-rio-de-janeiro","e":0,"d":""},{"la":-22.898,"lo":-43.195,"n":"Forró da Eliza Rosa (Mocamba Livre)","s":"forro-da-eliza-rosa-mocamba-livre-rio-de-janeiro","e":0,"d":""},{"la":-22.903,"lo":-43.175,"n":"Pé Descalço Rio de Janeiro","s":"pe-descalco-rio-de-janeiro-rio-de-janeiro","e":1,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-evd]').forEach(e=>{if(e.dataset.evd<h)e.remove()});const s=document.getElementById('eventos');if(s&&!s.querySelector('[data-evd]'))s.remove();
+document.querySelectorAll('.rec').forEach(e=>{e.hidden=!(h>=e.dataset.de&&h<e.dataset.ate)});
+try{const m=L.map('mini',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span style="display:block;width:14px;height:14px;border-radius:3px;background:#3e7b5a;border:2px solid #fff"></span>',iconSize:[14,14]})}):L.circleMarker([p.la,p.lo],{radius:8,color:'#fff',weight:2,fillColor:p.d?'#f2b632':'#c8582e',fillOpacity:1});
+k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
+if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-22.9353,-43.2317],12)}catch(e){document.getElementById('mini').remove()}}
+</script>
+</body>
+</html>

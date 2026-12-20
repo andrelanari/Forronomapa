@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forró em Petrolina (PE) hoje e toda semana | Forró no Mapa</title>
+<meta name="description" content="Onde tem forró em Petrolina: 2 forrós fixos. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<link rel="canonical" href="https://forronomapa.com.br/forro/petrolina/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forronomapa.com.br/forro/petrolina/">
+<meta property="og:title" content="Forró em Petrolina (PE) hoje e toda semana | Forró no Mapa">
+<meta property="og:description" content="Onde tem forró em Petrolina: 2 forrós fixos. Dia, horário, endereço e Instagram de cada um, com a fonte e a data da informação.">
+<meta property="og:image" content="https://forronomapa.com.br/og.png">
+<meta name="theme-color" content="#f6eedb">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Brasil","item":"https://forronomapa.com.br/forro/"},{"@type":"ListItem","position":2,"name":"Pernambuco","item":"https://forronomapa.com.br/forro/#pe"},{"@type":"ListItem","position":3,"name":"Petrolina","item":"https://forronomapa.com.br/forro/petrolina/"}]}]</script>
+<style>:root{color-scheme:light;--bg:#fdf9f1;--ink:#3b1f0e;--mut:#6b4a33;--red:#c8582e;--red2:#a9461f;--yel:#d9a23b;--line:#ecdfc8;--card:#fffdf7;--leaf:#3e7b5a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}h1,h2,h3,h4{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f6eedb;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:48px;height:48px;flex:none}
+.brand b{display:block;font:700 22px/1.1 Fredoka,sans-serif}.brand small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--red2)}
+.top .map{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#4a2511;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;gap:22px}
+.crumb{font-size:13px;color:var(--mut)}.crumb a{color:var(--mut)}
+h1{font-size:clamp(32px,6vw,48px);color:var(--red)}.lead{margin:8px 0 0;font-size:17px}
+#mini{height:260px;border-radius:16px;border:1.5px solid var(--line);background:#efe7d3}
+h2{font-size:24px}h3{font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+section{display:grid;gap:12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.fc{display:grid;gap:4px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--yel)}
+.fc.ev{box-shadow:4px 4px 0 var(--red)}.fc.esc{box-shadow:4px 4px 0 var(--leaf)}
+.fc h4{font:700 17px/1.25 Inter,sans-serif}.meta{margin:0;font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.when{margin:0;font:700 13px Inter,sans-serif;color:var(--red2);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.tag{padding:2px 9px;border-radius:999px;font:600 12px Inter,sans-serif;background:#e6efe8;color:#2f5f45}.tag.g{background:#fbeccc;color:#7a5410}
+.go{margin-left:auto;font:600 13px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.src{margin:2px 0 0;font-size:12px;color:#8a6a52}.src a{color:#8a6a52}
+.rec{margin:0;padding:6px 10px;border-radius:10px;background:#fbeccc;color:#7a5410;font-size:13px;font-weight:600}
+.turmas{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}.turmas b{color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}.cities a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.cta{padding:16px;border-radius:14px;border:1.5px dashed #d9c7a3;background:#fffaf0}
+.cta a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(max-width:520px){.top .map{padding:0 12px}.brand small{display:none}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt=""><span><b>Forró no Mapa</b><small>Todo forró do Brasil num só lugar</small></span></a><a class="map" href="/">Abrir o mapa</a></header>
+<main>
+<nav class="crumb" aria-label="Você está em"><a href="/forro/">Brasil</a> › <a href="/forro/#pe">Pernambuco</a> › Petrolina</nav>
+<div><h1>Forró em Petrolina</h1><p class="lead">2 forrós fixos em Petrolina (PE). Tem forró em quinta e sábado. Cada um com dia, horário, endereço e a fonte da informação.</p></div>
+<div id="mini" role="img" aria-label="Mapa dos forrós de Petrolina"></div>
+<section><h2>Forró toda semana</h2><h3>Quinta</h3><div class="grid"><article class="fc"><h4>Forró da Quinta (Caetano Petiscaria)</h4>
+<p class="meta"><b>20h</b> · Jardim Maravilha</p>
+<p class="meta">Forró ao vivo (ex.: Elisson Castro e Breno Landim) · <a href="https://www.instagram.com/caetanopetiscaria/">@caetanopetiscaria</a></p>
+<div class="row"><a class="go" href="/?f=forro-da-quinta-caetano-petiscaria-petrolina">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/caetanopetiscaria/">Citado por Instagram da Caetano Petiscaria (13/08/2026)</a></p></article></div><h3>Sábado</h3><div class="grid"><article class="fc"><h4>Forró do Ribeiro (Ribeiro Churrascaria)</h4>
+<p class="meta"><b>a partir das 21h</b> · R. Santa Maria de Nazaré, 154 (por trás do Assaí), Antônio Cassimiro</p>
+<p class="meta">Forró pé de serra com sanfoneiros da região (ex.: Valmir do Acordeon, Jamy Sanfoneiro e Cláudio Bodó). Ingresso R$ 25. Confira a atração da semana no Instagram · <a href="https://www.instagram.com/forro_doribeiro/">@forro_doribeiro</a></p>
+<div class="row"><a class="go" href="/?f=forro-do-ribeiro-ribeiro-churrascaria-petrolina">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/forro_doribeiro/">Citado por Instagram do Forró do Ribeiro (14/10/2026)</a></p></article></div></section>
+
+
+<section class="cta"><h2 style="font-size:20px">Conhece um forró em Petrolina que não está aqui?</h2><p class="meta">Forró, escola ou baile com data: manda pra gente no Instagram que a gente confere e coloca no mapa.</p><p style="margin:6px 0 0"><a class="b" href="https://ig.me/m/forronomapa">Mandar no Instagram</a></p></section>
+<section><h2 style="font-size:20px">Forró perto de Petrolina</h2><div class="cities"><a href="/forro/morro-do-chapeu/">Morro do Chapéu (BA)</a><a href="/forro/irece/">Irecê (BA)</a><a href="/forro/piranhas/">Piranhas (AL)</a><a href="/forro/lencois/">Lençóis (BA)</a><a href="/forro/aracaju/">Aracaju (SE)</a><a href="/forro/salvador/">Salvador (BA)</a></div></section>
+</main>
+<footer><p>Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p><p><a href="/forro/">Forró em todas as cidades</a> · <a href="/">Mapa de todos os forrós</a></p></footer>
+<script src="/leaflet/leaflet.js"></script>
+<script>
+{const P=[{"la":-9.38,"lo":-40.503,"n":"Forró do Ribeiro (Ribeiro Churrascaria)","s":"forro-do-ribeiro-ribeiro-churrascaria-petrolina","e":0,"d":""},{"la":-9.375,"lo":-40.515,"n":"Forró da Quinta (Caetano Petiscaria)","s":"forro-da-quinta-caetano-petiscaria-petrolina","e":0,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-evd]').forEach(e=>{if(e.dataset.evd<h)e.remove()});const s=document.getElementById('eventos');if(s&&!s.querySelector('[data-evd]'))s.remove();
+document.querySelectorAll('.rec').forEach(e=>{e.hidden=!(h>=e.dataset.de&&h<e.dataset.ate)});
+try{const m=L.map('mini',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span style="display:block;width:14px;height:14px;border-radius:3px;background:#3e7b5a;border:2px solid #fff"></span>',iconSize:[14,14]})}):L.circleMarker([p.la,p.lo],{radius:8,color:'#fff',weight:2,fillColor:p.d?'#f2b632':'#c8582e',fillOpacity:1});
+k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
+if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-9.3775,-40.5090],12)}catch(e){document.getElementById('mini').remove()}}
+</script>
+</body>
+</html>
