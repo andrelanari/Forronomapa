@@ -42,6 +42,7 @@ L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).ad
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
 map.zoomControl.setPosition('bottomright');
+if(innerWidth>=860)$('#leg').open=true;
 const layer=L.layerGroup().addTo(map),MK={};
 
 function evs(f){const d=$('#fd').value;return f.ev.filter(e=>!d||e.d==d)}
@@ -90,7 +91,8 @@ function render(){
   <div class="prog">${f.ev.map(e=>`<div><b${e.n?" class=\"mo\"":""}>${DL(e.d,e.n)}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}<br>${e.a?`<span class="mini">${e.a=='sim'?'Tem aula':'Aula '+esc(e.a)}</span>`:''}${e.g?`<span class="mini g">Grátis</span>`:''}</span></div>`).join('')}</div>
   ${links(f)}
   <p class="note fix">Mudou o dia, o horário ou acabou? <a href="${IG_DM}" target="_blank" rel="noopener">Avise a gente no Instagram</a>. Quem dança é quem mantém o mapa vivo.</p>`}
-  else $('#detail').innerHTML=`<h3>Escolha um forró</h3><p class="note">Toque num ponto do mapa ou num nome da lista para ver dia, horário, endereço e o Instagram da casa.</p><p class="note"><span class="tag ok">Confirmado</span> fonte dos últimos 30 dias · <span class="tag mid">Atenção</span> 31 a 90 dias · <span class="tag old">Verificar</span> mais antiga</p>`;
+  else $('#detail').innerHTML='<p class="note">Toque num ponto do mapa ou num nome da lista para ver dia, horário, endereço e o Instagram da casa.</p>';
+  $('#detail').classList.toggle('vazio',!f);
 }
 function pick(id,fly=true){sel=+id;const f=byId(sel);render();if(f)try{history.replaceState(null,'',location.pathname+'?f='+slug(f))}catch(e){}
   if(f&&f.la!=null&&fly)map.flyTo([f.la,f.lo],Math.max(map.getZoom(),14),{duration:.6})}

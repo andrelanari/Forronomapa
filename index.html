@@ -149,7 +149,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.pin:focus-visible
      </div>
     </div>
     <div id="map" role="region" aria-label="Mapa dos forrós"></div>
-    <div class="legend"><span class="tag ok">Fonte de até 30 dias</span><span class="tag mid">31 a 90 dias</span><span class="tag old">Mais de 90 dias</span><span class="tag vr">Sem dia fixo: confira a data</span><span class="tag ev">⭐ Evento com data</span><span class="tag esc">Escola de forró</span><span class="note">Posições aproximadas em alguns casos: confira o endereço antes de sair</span></div>
+    <details class="legend" id="leg"><summary>Legenda das cores</summary><div class="lg-in"><span class="tag ok">Fonte de até 30 dias</span><span class="tag mid">31 a 90 dias</span><span class="tag old">Mais de 90 dias</span><span class="tag vr">Sem dia fixo: confira a data</span><span class="tag ev">⭐ Evento com data</span><span class="tag esc">Escola de forró</span><span class="note">Posições aproximadas em alguns casos: confira o endereço antes de sair</span></div></details>
    </div>
    <div class="side">
     <section id="hoje" aria-live="polite"></section>
@@ -234,6 +234,17 @@ footer a{color:inherit}
  </div>
 </section>
 <footer class="note"><p style="margin:0 0 8px"><b>Siga as agendas de forró da sua cidade.</b> Elas fazem esse trabalho toda semana, e muitos horários do mapa vêm delas: <a href="https://www.instagram.com/agendadoforrosp/">@agendadoforrosp</a> e <a href="https://www.instagram.com/agendadeforro/">@agendadeforro</a> (São Paulo), <a href="https://www.instagram.com/agendaforronorio/">@agendaforronorio</a> (Rio), <a href="https://www.instagram.com/forropesadobh/">@forropesadobh</a> (BH), <a href="https://www.instagram.com/forrodesalvador/">@forrodesalvador</a> (Salvador), <a href="https://www.instagram.com/temforroemsaocarlos/">@temforroemsaocarlos</a> (São Carlos e região), <a href="https://www.instagram.com/lelele_godoy/">@lelele_godoy</a> e <a href="https://esseforroenosso.com.br/agenda.html">Esse Forró é Nosso</a> (Brasília), <a href="https://www.instagram.com/forro_fiucuritiba/">@forro_fiucuritiba</a> (Curitiba), <a href="https://www.instagram.com/forrovilavelhaoficial/">@forrovilavelhaoficial</a> (Grande Vitória) e <a href="https://www.instagram.com/forroemitacare/">@forroemitacare</a> (Itacaré).</p><p style="margin:0 0 8px"><b><a href="/forro/">Forró por cidade</a></b>: a lista de todas as cidades, com os forrós de cada uma.</p><p style="margin:0">Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p></footer>
+<style>
+.legend{display:block}.legend summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);min-height:28px;display:flex;align-items:center}
+.lg-in{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.side{gap:12px}
+.side .filters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.side .filters label{font-size:12px;gap:2px}.side .filters select{width:100%;font-size:15px;padding:0 6px}
+.side #count{grid-column:1/-1;margin-top:-2px}
+.hj{position:relative;width:200px;padding:10px 12px 10px 28px}.hj .dot{position:absolute;left:11px;top:16px}
+.detail.vazio{padding:12px 16px}.detail.vazio p{margin:0}
+@media(max-width:860px){.side{display:flex;flex-direction:column}.detail.vazio{display:none}.side .detail:not(.vazio){order:-1}.hj-top h2{font-size:26px}}
+</style>
 <script src="leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="ui.js"></script>
