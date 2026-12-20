@@ -43,7 +43,8 @@ const onde = f => [f.ad, f.b].filter(x => x && !/a confirmar|local varia/i.test(
 const mapa = f => `<a class="go" href="/?f=${itemSlug(f)}">Ver no mapa</a>`;
 
 function cardFixo(f, e) {
-  return `<article class="fc"><h4>${esc(f.n)}</h4>
+  const ask = e.d == 'var' ? `<p class="ask">Sem data fixa. Sabe a próxima? <a href="https://ig.me/m/forronomapa">Manda pra gente</a>.</p>` : '';
+  return `<article class="fc"><h4>${esc(f.n)}</h4>${ask}
 <p class="meta"><b>${esc(e.h)}</b>${onde(f) ? ' · ' + esc(onde(f)) : ''}</p>
 ${e.t ? `<p class="meta">${esc(e.t)}${igLink(f)}</p>` : f.ig ? `<p class="meta">${igLink(f).slice(3)}</p>` : ''}
 <div class="row">${tags(e)}${mapa(f)}</div>${fonte(f)}</article>`;
@@ -86,6 +87,7 @@ section{display:grid;gap:12px}.grid{display:grid;gap:12px;grid-template-columns:
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
 .tag{padding:2px 9px;border-radius:999px;font:600 12px Inter,sans-serif;background:#e6efe8;color:#2f5f45}.tag.g{background:#fbeccc;color:#7a5410}
 .go{margin-left:auto;font:600 13px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.ask{margin:0;padding:6px 10px;border-radius:10px;background:#f5effc;color:#5b3590;font-size:13px;font-weight:600}.ask a{color:#5b3590}
 .src{margin:2px 0 0;font-size:12px;color:#8a6a52}.src a{color:#8a6a52}
 .rec{margin:0;padding:6px 10px;border-radius:10px;background:#fbeccc;color:#7a5410;font-size:13px;font-weight:600}
 .turmas{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}.turmas b{color:var(--ink)}
