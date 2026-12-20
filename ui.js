@@ -4,6 +4,8 @@ let sel=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fr=a=>a<=30?['ok','Confirmado']:a<=90?['mid','Sem confirmação recente']:['old','Precisa de confirmação'];
+const confD=a=>{const d=new Date(Date.now()-a*864e5);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const conf=f=>f.age>=900?'<span class="conf old">Sem data de confirmação: confira antes de ir</span>':f.age<=30?`<span class="conf">✓ Conferido em ${confD(f.age)}</span>`:f.age<=90?`<span class="conf mid">Conferido em ${confD(f.age)} (há ${f.age} dias)</span>`:`<span class="conf old">Última confirmação em ${confD(f.age)}: confira antes de ir</span>`;
 const COL={ok:'#3e8a52',mid:'#d98e04',old:'#8a8580'};
 const enc=encodeURIComponent;
 const byId=id=>F.find(f=>f.id==id);
@@ -39,6 +41,7 @@ const map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom
 L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
+map.zoomControl.setPosition('bottomright');
 const layer=L.layerGroup().addTo(map),MK={};
 
 function evs(f){const d=$('#fd').value;return f.ev.filter(e=>!d||e.d==d)}
@@ -68,19 +71,20 @@ function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom'
   $('#hoje').innerHTML=`<div class="hj-top"><h2>Tem forró hoje?</h2><span>${L1.length?`Sim! ${L1.length} forró${L1.length>1?'s':''} ${onde} ${nst} ${D[td].toLowerCase()}`:`Nenhum forró no mapa ${onde} ${nst} ${D[td].toLowerCase()}. Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Conta pra gente!</a>`}</span>${L1.length?'<button id="hjall">Ver todos no mapa</button>':''}</div>
   <div class="hj-row">${L1.sort((a,b)=>a.age-b.age).map(f=>{const e=f.ev.find(x=>x.d==td),[k]=fr(f.age);return `<button class="hj" data-id="${f.id}"><span class="dot ${k}"></span><b>${esc(f.n)}</b><small>${esc(f.b||f.c)}</small><small>${esc(e.h)}${e.a?' · tem aula':''}${e.g?' · grátis':''}</small></button>`}).join('')}</div>`}
 function render(){
+  {const d=$('#fd').value;$('#today').setAttribute('aria-pressed',d&&d==DK[new Date().getDay()]);$('#amanha').setAttribute('aria-pressed',d&&d==DK[(new Date().getDay()+1)%7])}
   drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size,ne=vis.filter(isE).length,nf=vis.length-ne;
   $('#count').textContent=!vis.length?(qv()?'Nada encontrado com essa busca':'Nada com esses filtros'):[nf?`${nf} forró${nf==1?'':'s'}`:'',ne?`${ne} escola${ne==1?'':'s'}`:''].filter(Boolean).join(' e ')+` em ${cities} cidade${cities==1?'':'s'}`;
   $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>(x.d=='var'?'horários a confirmar':(x.n?x.n+'º '+D[x.d].slice(0,3).toLowerCase():DL(x.d).slice(0,3))+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0]))).join(', ')}</small></span>${isE(f)?(f.rec?'<span class="tag old">Em recesso</span>':'<span class="tag esc">Escola</span>'):f.evd?`<span class="tag ev">Evento ${fmtD(f.evd).slice(0,5)}</span>`:f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span>`}</button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
   const f=byId(sel);
   if(f&&isE(f)){const yn=v=>v=='sim'?'Sim':v=='nao'?'Não':v||'Pergunte à escola';
-  $('#detail').innerHTML=`<span class="tag esc">Escola de forró</span><h3>${esc(f.n)}</h3>${f.rec?`<div class="vrn">📅 <b>${esc(f.rec)}</b></div>`:''}<div class="note">${esc(f.note)}</div>
+  $('#detail').innerHTML=`<span class="tag esc">Escola de forró</span><h3>${esc(f.n)}</h3>${conf(f)}${f.rec?`<div class="vrn">📅 <b>${esc(f.rec)}</b></div>`:''}<div class="note">${esc(f.note)}</div>
   <dl class="facts"><dt>Onde</dt><dd>${esc(f.b)}${f.b?', ':''}${esc(f.c)} (${f.u.toUpperCase()})</dd>${f.ad?`<dt>Endereço</dt><dd>${esc(f.ad)}</dd>`:''}<dt>Aula avulsa</dt><dd>${esc(yn(f.av))}</dd><dt>Aula experimental</dt><dd>${esc(yn(f.ex))}</dd><dt>Precisa de par</dt><dd>${esc(yn(f.par))}</dd></dl>
   <div class="prog">${f.ev.map(e=>`<div><b>${e.d=='var'?'Turmas':DL(e.d)}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}</span></div>`).join('')}</div>${f.obs?`<p class="note">${esc(f.obs)}</p>`:''}
   ${links(f).replace('Compartilhar este forró','Compartilhar esta escola')}
   <p class="note fix">É da escola ou faz aula lá? <a href="${IG_DM}" target="_blank" rel="noopener">Mande turmas, preços e se aceita aula avulsa</a> que a gente atualiza.</p>`}
   else if(f){const[k,l]=fr(f.age);
-  $('#detail').innerHTML=`${f.evd?`<span class="tag ev">⭐ Evento · ${DL(f.ev[0].d).toLowerCase()}, ${fmtD(f.evd).slice(0,5)}</span>`:''}${!f.evd&&f.vr?'<span class="tag vr">Sem dia fixo</span>':f.evd?'':`<span class="tag ${k}">${l}</span>`}<h3>${esc(f.n)}</h3>${f.vr?`<div class="vrn">📅 <b>Esse forró não tem dia fixo.</b> Rola de tempos em tempos, então confira a próxima data no Instagram${f.ig?` <a href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:''} antes de ir.</div>`:''}
+  $('#detail').innerHTML=`${f.evd?`<span class="tag ev">⭐ Evento · ${DL(f.ev[0].d).toLowerCase()}, ${fmtD(f.evd).slice(0,5)}</span>`:''}${!f.evd&&f.vr?'<span class="tag vr">Sem dia fixo</span>':f.evd?'':`<span class="tag ${k}">${l}</span>`}<h3>${esc(f.n)}</h3>${conf(f)}${f.vr?`<div class="vrn">📅 <b>Esse forró não tem dia fixo.</b> Rola de tempos em tempos, então confira a próxima data no Instagram${f.ig?` <a href="https://www.instagram.com/${enc(f.ig)}/" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:''} antes de ir.</div>`:''}
   <div class="note">${esc(f.note)}</div>${f.tip?`<div class="tip">💛 Dica de <a href="https://www.instagram.com/${enc(f.tip)}/" target="_blank" rel="noopener">@${esc(f.tip)}</a>. Valeu por ajudar a manter o mapa vivo!</div>`:''}
   <dl class="facts"><dt>Onde</dt><dd>${esc(f.b)}${f.b?', ':''}${esc(f.c)} (${f.u.toUpperCase()})</dd>${f.ad?`<dt>Endereço</dt><dd>${esc(f.ad)}</dd>`:''}</dl>
   <div class="prog">${f.ev.map(e=>`<div><b${e.n?" class=\"mo\"":""}>${DL(e.d,e.n)}</b><span>${esc(e.h)}${e.t?` · ${esc(e.t)}`:''}<br>${e.a?`<span class="mini">${e.a=='sim'?'Tem aula':'Aula '+esc(e.a)}</span>`:''}${e.g?`<span class="mini g">Grátis</span>`:''}</span></div>`).join('')}</div>
@@ -98,7 +102,11 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b){pi
 $('#fu').addEventListener('change',()=>{sel=null;regionView();render()});
 ['#fk','#fd','#fa','#fg'].forEach(s=>$(s).addEventListener('change',refilter));
 {let qt;$('#fq').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{sel=null;render();if(!qv()){regionView();return}const L1=F.filter(f=>f.la!=null&&match(f));if(L1.length)map.fitBounds(L.latLngBounds(L1.map(f=>[f.la,f.lo])).pad(.25),{maxZoom:14})},250)})}
-$('#today').addEventListener('click',()=>{$('#fd').value=DK[new Date().getDay()];refilter()});
+const dk=o=>DK[(new Date().getDay()+o)%7];
+$('#today').addEventListener('click',()=>{$('#fd').value=$('#fd').value==dk(0)?'':dk(0);refilter()});
+$('#amanha').addEventListener('click',()=>{$('#fd').value=$('#fd').value==dk(1)?'':dk(1);refilter()});
+$('#mb').addEventListener('click',()=>{const n=$('#nav'),on=!n.classList.contains('on');n.classList.toggle('on',on);$('#mb').setAttribute('aria-expanded',on)});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#nav').classList.remove('on');$('#mb').setAttribute('aria-expanded',false)}});
 $('#near').addEventListener('click',()=>{const b=$('#near');
   if(!navigator.geolocation){b.textContent='📍 Localização indisponível';return}
   b.textContent='📍 Procurando…';
