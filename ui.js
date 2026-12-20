@@ -45,7 +45,10 @@ function evs(f){const d=$('#fd').value;return f.ev.filter(e=>!d||e.d==d)}
 function inRegion(f){const r=$('#fu').value;return !(r=='gsp'?!f.gsp:r=='gbh'?!f.gbh:r.startsWith('c:')?f.c!=r.slice(2):(r&&f.u!=r))}
 const isE=f=>f.k=='esc';
 function kindOk(f){const k=$('#fk').value;return k=='all'||(k=='esc'?isE(f):!isE(f))}
-function match(f){if(!inRegion(f)||!kindOk(f))return false;if(isE(f)&&!$('#fd').value)return !$('#fg').checked;if(isE(f)&&f.rec)return false;const e=evs(f);return e.length&&(!$('#fa').checked||e.some(x=>x.a))&&(!$('#fg').checked||e.some(x=>x.g))}
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const qv=()=>nrm($('#fq').value.trim().replace(/^@/,''));
+function qOk(f){const q=qv();if(!q)return true;const h=nrm([f.n,f.b,f.c,f.ad,f.ig,SN[f.u],f.ev.map(e=>e.t).join(' ')].join(' '));return q.split(/\s+/).every(w=>h.includes(w))}
+function match(f){if(qv()){if(!qOk(f))return false}else if(!inRegion(f)||!kindOk(f))return false;if(isE(f)&&!$('#fd').value)return !$('#fg').checked;if(isE(f)&&f.rec)return false;const e=evs(f);return e.length&&(!$('#fa').checked||e.some(x=>x.a))&&(!$('#fg').checked||e.some(x=>x.g))}
 function regionView(){const r=$('#fu').value;
   if(!r){map.fitBounds(BR);return}
   if(r=='gsp'){map.fitBounds([[-23.75,-46.85],[-23.42,-46.42]]);return}
@@ -67,7 +70,7 @@ function renderHoje(){const td=DK[new Date().getDay()],nst=(td=='sab'||td=='dom'
 function render(){
   drawPins();renderHoje();renderAgenda();
   const vis=F.filter(match),cities=new Set(vis.map(f=>f.c)).size,ne=vis.filter(isE).length,nf=vis.length-ne;
-  $('#count').textContent=[nf?`${nf} forró${nf==1?'':'s'}`:'',ne?`${ne} escola${ne==1?'':'s'}`:''].filter(Boolean).join(' e ')+` em ${cities} cidade${cities==1?'':'s'}`;
+  $('#count').textContent=!vis.length?(qv()?'Nada encontrado com essa busca':'Nada com esses filtros'):[nf?`${nf} forró${nf==1?'':'s'}`:'',ne?`${ne} escola${ne==1?'':'s'}`:''].filter(Boolean).join(' e ')+` em ${cities} cidade${cities==1?'':'s'}`;
   $('#list').innerHTML=vis.map(f=>{const[k]=fr(f.age),e=evs(f);return `<button class="it ${f.id==sel?'sel':''}" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${f.tip?'💛 ':''}${esc(f.b?f.b+' · '+f.c:f.c+' ('+f.u.toUpperCase()+')')} · ${e.map(x=>(x.d=='var'?'horários a confirmar':(x.n?x.n+'º '+D[x.d].slice(0,3).toLowerCase():DL(x.d).slice(0,3))+(x.h.includes('confirmar')?'':' '+x.h.split('–')[0]))).join(', ')}</small></span>${isE(f)?(f.rec?'<span class="tag old">Em recesso</span>':'<span class="tag esc">Escola</span>'):f.evd?`<span class="tag ev">Evento ${fmtD(f.evd).slice(0,5)}</span>`:f.vr?'<span class="tag vr">Sem dia fixo</span>':`<span class="tag ${k}">${{ok:'Confirmado',mid:'Atenção',old:'Verificar'}[k]}</span>`}</button>`}).join('')||`<div class="detail"><b>Ainda não tem forró nesse filtro.</b><p class="note">Conhece algum? <a href="${IG_DM}" target="_blank" rel="noopener">Manda pra gente no Instagram</a> e ele entra no mapa.</p></div>`;
   const f=byId(sel);
   if(f&&isE(f)){const yn=v=>v=='sim'?'Sim':v=='nao'?'Não':v||'Pergunte à escola';
@@ -94,6 +97,7 @@ $('#detail').addEventListener('click',e=>{const b=e.target.closest('[data-share]
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b){pick(b.dataset.id);if(innerWidth<860)$('#map').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('#fu').addEventListener('change',()=>{sel=null;regionView();render()});
 ['#fk','#fd','#fa','#fg'].forEach(s=>$(s).addEventListener('change',refilter));
+{let qt;$('#fq').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{sel=null;render();if(!qv()){regionView();return}const L1=F.filter(f=>f.la!=null&&match(f));if(L1.length)map.fitBounds(L.latLngBounds(L1.map(f=>[f.la,f.lo])).pad(.25),{maxZoom:14})},250)})}
 $('#today').addEventListener('click',()=>{$('#fd').value=DK[new Date().getDay()];refilter()});
 $('#near').addEventListener('click',()=>{const b=$('#near');
   if(!navigator.geolocation){b.textContent='📍 Localização indisponível';return}

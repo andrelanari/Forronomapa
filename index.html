@@ -79,6 +79,7 @@ header .note{color:#7a5f4a;margin-top:12px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
 .filters label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
 .filters .ck{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--red)}
+.filters .busca{flex:1 1 240px}.filters input[type=search]{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
 .filters select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
 .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -132,6 +133,7 @@ header .note{color:#7a5f4a;margin-top:12px}
  <div class="wrap">
   <section id="hoje" aria-live="polite"></section>
   <div class="filters">
+   <label class="busca">Buscar<input id="fq" type="search" placeholder="Nome, bairro, cidade ou @" autocomplete="off" enterkeyhint="search"></label>
    <label>Onde<select id="fu"><option value="" selected>Brasil inteiro</option></select></label>
    <button id="near" type="button" style="align-self:end;border:2px solid #c8582e;background:#fff7e6;color:#c8582e;border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap">📍 Perto de mim</button>
    <label>O que<select id="fk"><option value="" selected>Forrós</option><option value="esc">Aulas e escolas</option><option value="all">Tudo</option></select></label>
