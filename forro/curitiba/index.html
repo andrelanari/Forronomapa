@@ -98,5 +98,6 @@ const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo]
 k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
 if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-25.4387,-49.2684],12)}catch(e){document.getElementById('mini').remove()}}
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58b0fab5671d4110896128bfd0654579"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

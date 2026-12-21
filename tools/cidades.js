@@ -170,6 +170,7 @@ const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo]
 k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
 if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([${C.la.toFixed(4)},${C.lo.toFixed(4)}],12)}catch(e){document.getElementById('mini').remove()}}
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58b0fab5671d4110896128bfd0654579"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -186,6 +187,7 @@ function indexPage() {
 ${us.map(u => `<section id="${u}"><h2>${esc(SN[u] || u.toUpperCase())}</h2><div class="cities">${byU[u].sort((a, b) => cmp(a.c, b.c)).map(C => `<a href="${urlOf(C)}">${esc(C.c)} · ${C.items.length}</a>`).join('')}</div></section>`).join('\n')}
 </main>
 ${foot}
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58b0fab5671d4110896128bfd0654579"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
