@@ -55,9 +55,9 @@ footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px
 <div><h1>Forró em Foz do Iguaçu</h1><p class="lead">1 forró fixo em Foz do Iguaçu (PR). Tem forró em segunda. Cada um com dia, horário, endereço e a fonte da informação.</p></div>
 <div id="mini" role="img" aria-label="Mapa dos forrós de Foz do Iguaçu"></div>
 <section><h2>Forró toda semana</h2><h3>Segunda</h3><div class="grid"><article class="fc"><h4>Forró, For All (Tropcalia Restaurante)</h4>
-<p class="meta"><b>20h</b></p>
+<p class="meta"><b>20h</b> · Av. Jorge Schimmelpfeng, 550, Centro</p>
 <p class="meta">Forró ao vivo com o Trio Forró di Fuguera (@trioforrodifuguera), num restaurante de carnes e brasilidades. Reservas: (45) 99809-0120 · <a href="https://www.instagram.com/tropcaliarestaurante/">@tropcaliarestaurante</a></p>
-<div class="row"><a class="go" href="/?f=forro-for-all-tropcalia-restaurante-foz-do-iguacu">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/tropcaliarestaurante/">Citado por Mensagem do Alison Capelari e post do @tropcaliarestaurante (18/12/2026)</a></p></article></div></section>
+<div class="row"><a class="go" href="/?f=forro-for-all-tropcalia-restaurante-foz-do-iguacu">Ver no mapa</a></div><p class="src"><a href="https://www.instagram.com/tropcaliarestaurante/">Citado por Mensagem do Alison Capelari, post do @tropcaliarestaurante e site da casa (21/12/2026)</a></p></article></div></section>
 
 
 <section class="cta"><h2 style="font-size:20px">Conhece um forró em Foz do Iguaçu que não está aqui?</h2><p class="meta">Forró, escola ou baile com data: manda pra gente no Instagram que a gente confere e coloca no mapa.</p><p style="margin:6px 0 0"><a class="b" href="https://ig.me/m/forronomapa">Mandar no Instagram</a></p></section>
@@ -66,13 +66,13 @@ footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px
 <footer><p>Forró no Mapa · <a href="https://www.instagram.com/forronomapa/">@forronomapa</a> · Feito por forrozeiros. Cada forró mostra a fonte e a data da informação: antes de sair de casa, confira no Instagram da casa. Mapa: © colaboradores do OpenStreetMap.</p><p><a href="/forro/">Forró em todas as cidades</a> · <a href="/">Mapa de todos os forrós</a></p></footer>
 <script src="/leaflet/leaflet.js"></script>
 <script>
-{const P=[{"la":-25.5163,"lo":-54.588,"n":"Forró, For All (Tropcalia Restaurante)","s":"forro-for-all-tropcalia-restaurante-foz-do-iguacu","e":0,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+{const P=[{"la":-25.5472,"lo":-54.5821,"n":"Forró, For All (Tropcalia Restaurante)","s":"forro-for-all-tropcalia-restaurante-foz-do-iguacu","e":0,"d":""}];const t=new Date(),h=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 document.querySelectorAll('[data-evd]').forEach(e=>{if(e.dataset.evd<h)e.remove()});const s=document.getElementById('eventos');if(s&&!s.querySelector('[data-evd]'))s.remove();
 document.querySelectorAll('.rec').forEach(e=>{e.hidden=!(h>=e.dataset.de&&h<e.dataset.ate)});
 try{const m=L.map('mini',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
 const V=P.filter(p=>!p.d||p.d>=h);V.forEach(p=>{const k=p.e?L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span style="display:block;width:14px;height:14px;border-radius:3px;background:#3e7b5a;border:2px solid #fff"></span>',iconSize:[14,14]})}):L.circleMarker([p.la,p.lo],{radius:8,color:'#fff',weight:2,fillColor:p.d?'#f2b632':'#c8582e',fillOpacity:1});
 k.bindTooltip(p.n);k.on('click',()=>location.href='/?f='+p.s);k.addTo(m)});
-if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-25.5163,-54.5880],12)}catch(e){document.getElementById('mini').remove()}}
+if(V.length)m.fitBounds(L.latLngBounds(V.map(p=>[p.la,p.lo])).pad(.3),{maxZoom:14});else m.setView([-25.5472,-54.5821],12)}catch(e){document.getElementById('mini').remove()}}
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58b0fab5671d4110896128bfd0654579"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
