@@ -51,7 +51,7 @@ ${e.t ? `<p class="meta">${esc(e.t)}${igLink(f)}</p>` : f.ig ? `<p class="meta">
 }
 function cardEvento(f) {
   const e = f.ev[0], d = new Date(f.evd + 'T12:00:00');
-  return `<article class="fc ev" data-evd="${f.evd}"><p class="when">${DOW[d.getDay()]}, ${fmtD(f.evd).slice(0, 5)} · ${esc(e.h)}</p><h4>${esc(f.n)}</h4>
+  return `<article class="fc ev" data-evd="${f.evd}"><p class="when">${f.fest ? '🎪 Festival · ' : ''}${f.ini ? fmtD(f.ini).slice(0, 5) + ' a ' + fmtD(f.evd).slice(0, 5) : DOW[d.getDay()] + ', ' + fmtD(f.evd).slice(0, 5)} · ${esc(e.h)}</p><h4>${esc(f.n)}</h4>
 ${onde(f) ? `<p class="meta">${esc(onde(f))}</p>` : ''}${e.t ? `<p class="meta">${esc(e.t)}${igLink(f)}</p>` : ''}
 <div class="row">${tags(e)}${mapa(f)}</div>${fonte(f)}</article>`;
 }
@@ -145,7 +145,7 @@ function cityPage(C) {
     { '@type': 'ListItem', position: 1, name: 'Brasil', item: SITE + '/forro/' },
     { '@type': 'ListItem', position: 2, name: est, item: SITE + '/forro/#' + C.u },
     { '@type': 'ListItem', position: 3, name: C.c, item: SITE + url }] }]
-    .concat(C.events.map(f => ({ '@context': 'https://schema.org', '@type': 'Event', name: f.n, startDate: f.evd,
+    .concat(C.events.map(f => ({ '@context': 'https://schema.org', '@type': 'Event', name: f.n, startDate: f.ini || f.evd, endDate: f.ini ? f.evd : undefined,
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
       description: f.ev[0].t || undefined,
       location: { '@type': 'Place', name: (f.ad || f.n).split(',')[0], address: { '@type': 'PostalAddress', streetAddress: f.ad || undefined, addressLocality: C.c, addressRegion: UF, addressCountry: 'BR' } } })));
